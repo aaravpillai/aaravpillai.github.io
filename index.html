@@ -2,324 +2,411 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>aarav pillai</title>
+<title>aarav pillai / home</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#2948f0">
+<meta name="description" content="aarav pillai: researcher, technologist, writer and educator working across creative machine learning, healthcare AI and internet governance.">
 <style>
-:root{
-  --accent:#e0f7fa;
-  --accent-soft:rgba(224,247,250,0.35);
-  --accent-faint:rgba(224,247,250,0.08);
-  --text:#111;
-  --bg:#ffffff;
+:root {
+  --cream: #f5f2e8;
+  --paper: #fffef9;
+  --ink: #11121b;
+  --blue: #2948f0;
+  --pink: #ff58a8;
+  --cyan: #43dce8;
+  --lime: #d5ff35;
+  --line: #171824;
 }
-
-body{
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  max-width:760px;
-  margin:0 auto;
-  padding:0 24px;
-  line-height:1.75;
-  color:var(--text);
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--cream);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+.browser {
+  width: min(1440px, calc(100% - 48px));
+  margin: 28px auto 0;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  box-shadow: 7px 7px 0 rgba(17,18,27,.10);
+}
+.browser-bar {
+  min-height: 54px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: white;
+  background: var(--blue);
+  border-bottom: 2px solid var(--line);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.window-dots { display: flex; gap: 10px; align-items: center; }
+.window-dots i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.35);
+}
+.window-dots i:nth-child(1) { background: var(--pink); }
+.window-dots i:nth-child(2) { background: var(--lime); }
+.window-dots i:nth-child(3) { background: var(--cyan); }
+nav {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 3vw, 36px);
+  padding: 12px 28px;
+  border-bottom: 2px solid var(--line);
+  background: #fffefb;
+}
+nav a {
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 5px 7px;
+  transition: background .15s, color .15s;
+}
+nav a:hover, nav a:focus-visible {
+  background: var(--pink);
+  outline: none;
+}
+.hero {
+  min-height: min(690px, calc(100vh - 160px));
+  display: grid;
+  grid-template-columns: minmax(360px, .92fr) minmax(420px, 1.08fr);
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 85% 15%, var(--accent-faint) 0%, transparent 60%),
-    radial-gradient(circle at 10% 75%, var(--accent-faint) 0%, transparent 55%),
-    linear-gradient(to bottom, #ffffff 0%, #fbfeff 100%);
-  position:relative;
-  overflow-x:hidden;
+    linear-gradient(90deg, transparent 49.9%, rgba(17,18,27,.09) 50%, transparent 50.1%),
+    var(--paper);
 }
-
-/* subtle research grid */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background-image:
-    linear-gradient(var(--accent-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--accent-soft) 1px, transparent 1px);
-  background-size:120px 120px;
-  opacity:.12;
-  z-index:-2;
-  pointer-events:none;
+.hero-copy {
+  z-index: 2;
+  align-self: center;
+  padding: clamp(38px, 6vw, 88px) 0 clamp(40px, 6vw, 80px) clamp(32px, 5vw, 72px);
 }
-
-/* soft ambient glow */
-body::after{
-  content:"";
-  position:fixed;
-  width:520px;
-  height:520px;
-  background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-  top:-140px;
-  right:-140px;
-  z-index:-1;
-  filter:blur(60px);
-  pointer-events:none;
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 8px 11px;
+  color: var(--ink);
+  background: var(--cyan);
+  border: 1.5px solid var(--line);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-
-/* navigation */
-nav{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:#ffffff;
-  border-bottom:1px solid #ececec;
-  box-shadow:0 4px 20px rgba(0,0,0,0.04);
+h1 {
+  margin: 0;
+  font-size: clamp(76px, 10vw, 154px);
+  line-height: .78;
+  letter-spacing: -.085em;
+  font-weight: 950;
+  text-transform: uppercase;
 }
-
-.nav-inner{
-  padding:.75rem 0;
-  font-size:.85em;
+h1 span { display: block; }
+h1 .surname {
+  width: fit-content;
+  margin-top: 13px;
+  padding: 0 12px 9px 5px;
+  color: var(--ink);
+  background: var(--lime);
 }
-
-nav a{
-  margin-right:22px;
-  color:#444;
-  text-decoration:none;
-  position:relative;
+.role {
+  margin: 28px 0 32px;
+  max-width: 420px;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.12;
+  font-weight: 800;
 }
-
-nav a::after{
-  content:"";
-  position:absolute;
-  width:0%;
-  height:1px;
-  bottom:-4px;
-  left:0;
-  background:#000;
-  transition:.2s;
+.role span { display: inline; }
+.quick-links {
+  width: min(310px, 100%);
+  border-top: 1.5px solid var(--line);
 }
-
-nav a:hover::after{
-  width:100%;
+.quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 3px;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: lowercase;
 }
-
-/* headings */
-h1{
-  font-size:2.5em;
-  margin:72px 0 16px;
-  position:relative;
-  display:inline-block;
+.quick-links a::after { content: "↗"; font-size: 19px; }
+.quick-links a:hover { background: var(--cyan); padding-left: 10px; padding-right: 10px; }
+.hero-art {
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 20px 15px 0;
 }
-
-h1::after{
-  content:"";
-  position:absolute;
-  width:110%;
-  height:12px;
-  bottom:8px;
-  left:-5%;
-  background:var(--accent);
-  z-index:-1;
-  border-radius:4px;
+.art-block {
+  position: absolute;
+  width: 72%;
+  height: 42%;
+  right: 4%;
+  bottom: 0;
+  background: var(--cyan);
+  border: 2px solid var(--line);
 }
-
-h3{
-  margin-top:3em;
+.art-pink {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: 13%;
+  left: 5%;
+  background: var(--pink);
+  clip-path: polygon(50% 0%,61% 31%,88% 12%,76% 43%,100% 50%,72% 61%,88% 89%,58% 75%,50% 100%,39% 70%,11% 89%,25% 58%,0 50%,28% 39%,12% 11%,42% 25%);
 }
-
-/* text blocks */
-p{
-  max-width:68ch;
-  margin-bottom:1.5em;
+.orbit {
+  position: absolute;
+  width: 94%;
+  height: 36%;
+  top: 39%;
+  left: 0;
+  border: 4px solid var(--lime);
+  border-radius: 50%;
+  transform: rotate(-23deg);
+  z-index: 2;
 }
-
-.aside{
-  font-size:.9em;
-  border-left:3px solid #eee;
-  padding-left:14px;
-  margin:2em 0;
+.goddess {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 590px);
+  height: auto;
+  max-height: 650px;
+  filter: drop-shadow(8px 7px 0 rgba(17,18,27,.16));
 }
-
-/* constellation section */
-.research-wrap{
-  margin-top:2.5em;
-  position:relative;
+.art-caption {
+  position: absolute;
+  z-index: 4;
+  right: 24px;
+  top: 25px;
+  padding: 8px 10px;
+  background: var(--lime);
+  border: 1.5px solid var(--line);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: rotate(4deg);
 }
-
-.research-wrap::before{
-  content:"";
-  position:absolute;
-  width:100%;
-  height:100%;
-  background:
-    radial-gradient(circle at center, var(--accent-soft) 0%, transparent 70%);
-  opacity:.25;
-  z-index:-1;
-  filter:blur(40px);
+.star {
+  position: absolute;
+  z-index: 4;
+  right: 12%;
+  top: 20%;
+  color: var(--blue);
+  font-size: 55px;
+  line-height: 1;
 }
-
-svg{
-  width:100%;
-  height:340px;
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--line);
+  background: #fffefb;
 }
-
-.node circle{
-  cursor:pointer;
-  transition:.3s;
-  opacity:.9;
+.intro > div { padding: 30px clamp(24px, 4vw, 56px); }
+.intro > div + div { border-left: 2px solid var(--line); }
+.kicker {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
-
-.node:hover circle{
-  transform:scale(1.08);
-  filter:drop-shadow(0 8px 22px rgba(0,0,0,.15));
+.intro p {
+  margin: 0;
+  max-width: 65ch;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.65;
 }
-
-.node text{
-  fill:#333;
-  font-size:14px;
-  pointer-events:none;
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
 }
-
-.node{
-  animation:float 6s ease-in-out infinite;
+.interests span {
+  padding: 7px 10px;
+  border: 1.5px solid var(--line);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
 }
-
-.node:nth-child(2){animation-delay:1s}
-.node:nth-child(3){animation-delay:2s}
-.node:nth-child(4){animation-delay:3s}
-
-@keyframes float{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-  100%{transform:translateY(0)}
+.interests span:nth-child(3n+1) { background: var(--pink); }
+.interests span:nth-child(3n+2) { background: var(--cyan); }
+.interests span:nth-child(3n) { background: var(--lime); }
+footer {
+  width: min(1440px, calc(100% - 48px));
+  margin: 14px auto 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #41414a;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
 }
-
-.tooltip{
-  position:absolute;
-  background:#111;
-  color:#fff;
-  font-size:12px;
-  padding:6px 10px;
-  border-radius:6px;
-  pointer-events:none;
-  opacity:0;
-  transition:.2s;
+@media (max-width: 850px) {
+  .browser { width: min(100% - 24px, 700px); margin-top: 12px; }
+  nav { justify-content: flex-start; overflow-x: auto; gap: 10px; padding: 10px 14px; }
+  nav a { font-size: 10px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-copy { padding: 46px 28px 20px; }
+  h1 { font-size: clamp(76px, 17vw, 130px); }
+  .hero-art { min-height: 420px; margin-top: -8px; }
+  .goddess { width: min(100%, 480px); }
+  .intro { grid-template-columns: 1fr; }
+  .intro > div + div { border-left: 0; border-top: 2px solid var(--line); }
+  footer { width: calc(100% - 28px); }
 }
-
-#research-info{
-  margin-top:1.2em;
-  font-size:.95em;
-  padding:14px;
-  background:#f8f8f8;
-  border-left:4px solid var(--accent);
-  display:none;
+@media (max-width: 460px) {
+  .browser-bar { min-height: 45px; padding: 0 13px; font-size: 11px; }
+  .window-dots { gap: 6px; }
+  .window-dots i { width: 10px; height: 10px; }
+  .hero-copy { padding-left: 20px; padding-right: 20px; }
+  .role { font-size: 21px; }
+  .hero-art { min-height: 330px; }
+  .art-pink { width: 100px; height: 100px; }
+  .star { font-size: 38px; }
+  footer { flex-direction: column; }
 }
-
-footer{
-  margin-top:90px;
-  font-size:.85em;
-  color:#777;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 </style>
 </head>
-
 <body>
+<div class="browser">
+  <div class="browser-bar">
+    <span>aarav pillai / home</span>
+    <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
 
-<nav>
-  <div class="nav-inner">
+  <nav aria-label="main navigation">
     <a href="/">home</a>
     <a href="/research/">research</a>
     <a href="/writing/">writing</a>
     <a href="/photography/">photography</a>
     <a href="/contact/">contact</a>
-  </div>
-</nav>
+  </nav>
 
-<main>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">researcher · technologist · writer</p>
+        <h1 id="hero-title"><span>aarav</span><span class="surname">pillai</span></h1>
+        <p class="role">researcher / technologist /<br>writer / educator</p>
+        <div class="quick-links" aria-label="quick links">
+          <a href="/research/">research</a>
+          <a href="/writing/">writing</a>
+          <a href="/photography/">photography</a>
+          <a href="assets/pdf/cv.pdf">cv.pdf</a>
+        </div>
+      </div>
 
-<h1>hello, i'm aarav pillai (he/him)</h1>
+      <div class="hero-art" aria-label="classical Greek goddess-inspired sculpture illustration">
+        <div class="art-block"></div>
+        <div class="art-pink"></div>
+        <div class="orbit"></div>
+        <span class="star" aria-hidden="true">✳</span>
+        <span class="art-caption">a study in many selves / 001</span>
+        <svg class="goddess" viewBox="0 0 600 650" role="img" aria-labelledby="goddess-title">
+          <title id="goddess-title">stylised classical Greek goddess bust</title>
+          <defs>
+            <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffdf1"/>
+              <stop offset=".48" stop-color="#c9c7d8"/>
+              <stop offset="1" stop-color="#777b9d"/>
+            </linearGradient>
+            <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1.15" fill="#20224d" opacity=".72"/>
+            </pattern>
+            <clipPath id="bustClip">
+              <path d="M179 640 C168 588 129 563 93 544 C62 528 46 490 62 460 C80 427 128 422 160 399 C184 382 194 348 188 314 C169 292 153 260 151 220 C146 129 201 54 292 43 C380 32 443 94 450 183 C455 250 432 305 397 341 C393 377 410 405 450 424 C498 446 541 482 563 535 L581 650 Z"/>
+            </clipPath>
+          </defs>
+          <!-- shoulders and draped torso -->
+          <path d="M179 640 C168 588 129 563 93 544 C62 528 46 490 62 460 C80 427 128 422 160 399 C184 382 194 348 188 314 L397 314 C393 377 410 405 450 424 C498 446 541 482 563 535 L581 650 Z" fill="url(#marble)" stroke="#171824" stroke-width="5"/>
+          <path d="M96 485 C178 449 216 449 274 480 C328 510 399 511 519 475 L579 650 L70 650 Z" fill="#e5e0d5" stroke="#171824" stroke-width="4"/>
+          <path d="M188 407 C225 449 255 487 285 650 M394 404 C366 460 347 521 339 650" fill="none" stroke="#777b9d" stroke-width="5" opacity=".8"/>
+          <!-- neck -->
+          <path d="M225 310 C232 364 217 400 184 426 C219 458 273 478 326 463 C374 449 401 426 419 402 C380 380 365 344 369 296 Z" fill="url(#marble)" stroke="#171824" stroke-width="5"/>
+          <!-- face -->
+          <path d="M184 154 C194 91 244 58 304 66 C371 75 412 126 408 211 C406 287 364 354 305 372 C255 369 205 326 187 266 C177 231 176 190 184 154 Z" fill="url(#marble)" stroke="#171824" stroke-width="5"/>
+          <!-- hair silhouette and curls -->
+          <path d="M174 237 C143 192 143 121 179 75 C208 38 261 21 313 31 C377 12 438 62 454 125 C472 194 444 263 416 296 L399 222 C385 183 366 155 338 139 C307 171 271 185 226 181 C216 218 201 245 184 270 Z" fill="#33365f" stroke="#171824" stroke-width="5"/>
+          <g fill="none" stroke="#e6e2d7" stroke-width="8" stroke-linecap="round">
+            <path d="M184 119 C157 89 188 52 218 75 C239 91 225 119 207 120"/>
+            <path d="M226 66 C215 31 264 17 278 47 C289 70 267 89 248 83"/>
+            <path d="M287 48 C282 13 333 9 343 41 C350 64 326 81 307 70"/>
+            <path d="M355 64 C364 28 410 44 405 78 C401 99 374 105 362 89"/>
+            <path d="M407 106 C438 82 463 121 439 145 C422 162 398 146 399 128"/>
+            <path d="M170 160 C143 140 156 103 184 105 C207 107 212 132 196 148"/>
+            <path d="M420 170 C453 156 466 198 438 213 C417 224 399 203 410 184"/>
+            <path d="M179 213 C151 199 162 164 190 167 C211 170 216 195 199 208"/>
+            <path d="M405 237 C433 219 453 252 428 271 C408 287 388 267 398 249"/>
+          </g>
+          <!-- facial features -->
+          <path d="M218 220 C237 204 260 204 277 216 M331 214 C350 201 375 205 388 222" fill="none" stroke="#171824" stroke-width="7" stroke-linecap="round"/>
+          <path d="M229 232 C245 244 263 244 277 232 M339 229 C355 241 372 240 385 228" fill="none" stroke="#171824" stroke-width="4" stroke-linecap="round"/>
+          <path d="M306 226 C297 259 291 282 304 290 C312 294 322 291 327 286" fill="none" stroke="#777b9d" stroke-width="5" stroke-linecap="round"/>
+          <path d="M278 322 C299 333 326 334 347 319" fill="none" stroke="#171824" stroke-width="5" stroke-linecap="round"/>
+          <path d="M268 342 C292 351 325 351 350 336" fill="none" stroke="#777b9d" stroke-width="3"/>
+          <!-- halftone overlay -->
+          <g clip-path="url(#bustClip)" opacity=".42">
+            <rect x="35" y="20" width="550" height="640" fill="url(#dots)"/>
+          </g>
+          <!-- graphic highlights -->
+          <path d="M111 498 C160 464 194 457 231 465" fill="none" stroke="#fffdf1" stroke-width="7" opacity=".7"/>
+          <path d="M379 389 C412 426 450 439 489 460" fill="none" stroke="#fffdf1" stroke-width="6" opacity=".7"/>
+        </svg>
+      </div>
+    </section>
 
-<p>
-i build and study systems at the crossroads of creative ml, healthcare ai, and internet governance. i care less about what dazzles on stage and more about what lingers in policy, clinics, and codebases; the assumptions baked in, the behaviours reshaped, and the values that turn into defaults through repetition.
-</p>
-
-<p>
-i currently lead research at <a href="https://qinara.org">qinārā ai lab</a>, designing experimental creative systems while asking uncomfortable questions about the values quietly embedded in their code. before that, i taught at the ual creative computing institute on the msc data science and ai for the creative industries and the ma/msc creative computing programmes; training the next generation to both ship systems and side-eye them.
-</p>
-
-<p>
-before this, i worked as an independent data scientist on public-sector and humanitarian projects; building systems that had to work beyond ideal conditions. i am now preparing for doctoral research; a phase characterised by over-annotated pdfs, an unreasonable number of open tabs, and research questions that evolve faster than my version control can keep up.
-</p>
-
-<div class="aside">
-books taking up my attention:
-<a href="https://www.goodreads.com/aaravreviews">goodreads</a>
+    <section class="intro" aria-label="introduction">
+      <div>
+        <p class="kicker">hello, i'm aarav pillai (he/him)</p>
+        <p>i build and study systems at the crossroads of creative ml, healthcare ai, and internet governance. i care less about what dazzles on stage and more about what lingers in policy, clinics, and codebases; the assumptions baked in, the behaviours reshaped, and the values that turn into defaults through repetition.</p>
+      </div>
+      <div>
+        <p class="kicker">currently / in the works</p>
+        <p>i currently lead research at <a href="https://qinara.org">qinārā ai lab</a>, designing experimental creative systems while asking uncomfortable questions about the values quietly embedded in their code. before that, i taught at the ual creative computing institute on the msc data science and ai for the creative industries and the ma/msc creative computing programmes.</p>
+        <div class="interests" aria-label="research interests">
+          <span>creative ml</span><span>healthcare ai</span><span>ai policy</span><span>accessibility</span><span>hci</span><span>internet governance</span>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
-
-<div class="aside">
-structured proof of employability:
-<a href="assets/pdf/cv.pdf">download cv</a>
-</div>
-
-<div class="aside">
-evidence of self-directed learning:
-<a href="https://www.linkedin.com/in/apillaiwork/details/certifications/">mooc certifications</a>
-</div>
-
-<h3>current research interests</h3>
-
-<div class="research-wrap">
-
-<svg viewBox="0 0 700 260">
-
-<g class="node" data-info="policy design, data governance, infrastructural power.">
-  <circle cx="200" cy="140" r="55" fill="#f8d7e8"/>
-  <text x="200" y="145" text-anchor="middle">ai policy</text>
-</g>
-
-<g class="node" data-info="assistive systems, embodied ai, clinical contexts.">
-  <circle cx="360" cy="85" r="60" fill="#d6ecff"/>
-  <text x="360" y="90" text-anchor="middle">healthcare ai</text>
-</g>
-
-<g class="node" data-info="adaptive design, neurodiversity, sound.">
-  <circle cx="380" cy="175" r="65" fill="#dcf5e9"/>
-  <text x="380" y="180" text-anchor="middle">accessibility</text>
-</g>
-
-<g class="node" data-info="generative systems, aesthetic computation.">
-  <circle cx="520" cy="160" r="85" fill="#efe0ff"/>
-  <text x="520" y="165" text-anchor="middle">creative ml</text>
-</g>
-
-</svg>
-
-<div id="tooltip" class="tooltip"></div>
-<div id="research-info"></div>
-
-</div>
-
-</main>
 
 <footer>
-copyright © aarav pillai. last revised january 2026.
+  <span>copyright © aarav pillai</span>
+  <span>research / code / culture / otherwise</span>
+  <span>last revised december 2026</span>
 </footer>
-
-<script>
-const nodes=document.querySelectorAll(".node");
-const tooltip=document.getElementById("tooltip");
-const info=document.getElementById("research-info");
-
-nodes.forEach(node=>{
-  node.addEventListener("mousemove",e=>{
-    tooltip.textContent=node.querySelector("text").textContent;
-    tooltip.style.left=e.pageX+10+"px";
-    tooltip.style.top=e.pageY-30+"px";
-    tooltip.style.opacity=1;
-  });
-
-  node.addEventListener("mouseleave",()=>{
-    tooltip.style.opacity=0;
-  });
-
-  node.addEventListener("click",()=>{
-    info.style.display="block";
-    info.textContent=node.dataset.info;
-  });
-});
-</script>
-
 </body>
 </html>
