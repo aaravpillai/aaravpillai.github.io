@@ -1,165 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>contact — aarav pillai</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><title>contact — aarav pillai</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#2948f0"><style>
+:root{--cream:#f5f2e8;--paper:#fffef9;--ink:#11121b;--blue:#2948f0;--pink:#ff58a8;--cyan:#43dce8;--lime:#d5ff35;--line:#171824}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:inherit}.browser{width:min(1120px,calc(100% - 40px));margin:28px auto 0;border:2px solid var(--line);background:var(--paper);box-shadow:7px 7px 0 rgba(17,18,27,.1)}
+.browser-bar{min-height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:white;background:var(--blue);border-bottom:2px solid var(--line);font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.dots{display:flex;gap:9px}.dots i{width:12px;height:12px;border:1px solid #1115;border-radius:50%}.dots i:nth-child(1){background:var(--pink)}.dots i:nth-child(2){background:var(--lime)}.dots i:nth-child(3){background:var(--cyan)}
+nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:clamp(8px,2vw,25px);padding:14px 24px;border-bottom:2px solid var(--line);background:#fffefb}
+nav a{padding:5px 7px;font-size:11px;font-weight:900;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+nav a:hover,nav a[aria-current=page]{background:var(--pink)}
+main{padding:clamp(26px,5vw,58px)}
+.page-heading{display:flex;align-items:flex-end;gap:18px;margin-bottom:28px}
+.number{padding:4px 10px;background:var(--lime);font-size:clamp(24px,4vw,40px);font-weight:950;line-height:1.1}
+h1{margin:0;font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.065em;text-transform:uppercase}
+h2{margin:36px 0 16px;font-size:clamp(22px,3vw,30px);line-height:1.1;text-transform:uppercase}
+p{max-width:72ch}.lede{font-family:"Courier New",monospace;font-size:15px;max-width:72ch}
+.rule{border:0;border-top:2px solid var(--line);margin:32px 0}
+.card{padding:20px 22px;border:1.5px solid var(--line);background:#f1f0e5;margin:14px 0}
+.card:nth-of-type(3n+1){box-shadow:7px 7px 0 var(--cyan)}.card:nth-of-type(3n+2){box-shadow:7px 7px 0 var(--pink)}.card:nth-of-type(3n){box-shadow:7px 7px 0 var(--lime)}
+.card h3{margin:0 0 7px;font-size:19px;line-height:1.25}.card p{margin:0;color:#4b4b55;font-family:"Courier New",monospace;font-size:13px}
+a.inline-link{font-weight:800;color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+.tag{display:inline-block;padding:5px 9px;margin:4px 5px 4px 0;border:1.5px solid var(--line);font-size:10px;font-weight:900;text-transform:uppercase}.tag:nth-child(3n+1){background:var(--pink)}.tag:nth-child(3n+2){background:var(--cyan)}.tag:nth-child(3n){background:var(--lime)}
+footer{width:min(1120px,calc(100% - 40px));margin:14px auto 30px;display:flex;justify-content:space-between;gap:16px;color:#41414a;font:11px "Courier New",monospace;text-transform:uppercase}
+@media(max-width:650px){.browser{width:calc(100% - 20px);margin-top:10px}.browser-bar{min-height:44px;padding:0 12px;font-size:11px}nav{justify-content:flex-start;gap:5px;padding:9px 10px}nav a{font-size:9px;padding:5px}main{padding:26px 19px}.page-heading{align-items:flex-start;gap:11px}footer{width:calc(100% - 24px);flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-  <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 24px;
-      line-height: 1.7;
-      color: #111;
-      background: #ffffff;
-      position: relative;
-    }
 
-    /* subtle floating decorative shapes */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      border-radius: 50%;
-      opacity: 0.08;
-    }
-
-    body::before {
-      width: 220px;
-      height: 220px;
-      background: #b388ff;
-      top: 100px;
-      right: -80px;
-    }
-
-    body::after {
-      width: 160px;
-      height: 160px;
-      background: #6ecbff;
-      bottom: 140px;
-      left: -60px;
-    }
-
-    /* nav */
-    nav.site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(3px);
-      border-bottom: 1px solid #eee;
-    }
-
-    .nav-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0.7rem 24px;
-      font-size: 0.85em;
-      letter-spacing: 0.02em;
-    }
-
-    nav a {
-      margin-right: 20px;
-      color: #444;
-      text-decoration: none;
-      position: relative;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      width: 0%;
-      height: 1px;
-      bottom: -3px;
-      left: 0;
-      background: #000;
-      transition: width 0.2s ease;
-    }
-
-    nav a:hover::after {
-      width: 100%;
-    }
-
-    main {
-      margin-top: 64px;
-    }
-
-    h1 {
-      font-size: 2.4em;
-      margin-bottom: 0.6em;
-      position: relative;
-      display: inline-block;
-    }
-
-    /* playful underline */
-    h1::after {
-      content: "";
-      position: absolute;
-      width: 110%;
-      height: 10px;
-      bottom: 6px;
-      left: -5%;
-      background: #e0f7fa;
-      z-index: -1;
-    }
-
-    p {
-      max-width: 68ch;
-      margin-bottom: 1.4em;
-    }
-
-    .email-block {
-      font-size: 1.05em;
-      padding: 14px 18px;
-      background: #f9f9f9;
-      border-left: 4px solid #e0f7fa;
-      margin-top: 1.5em;
-    }
-
-    footer {
-      margin-top: 100px;
-      font-size: 0.85em;
-      color: #777;
-    }
-  </style>
-</head>
-
-<body>
-
-  <nav class="site-nav" aria-label="primary navigation">
-    <div class="nav-inner">
-      <a href="/">home</a>
-      <a href="/research/">research</a>
-      <a href="/writing/">writing</a>
-      <a href="/photography/">photography</a>
-      <a href="/contact/">contact</a>
-    </div>
-  </nav>
-
-  <main>
-
-    <h1>contact</h1>
-
-    <p>
-      i’m easiest to reach by email. this site isn’t monitored in real time, and i don’t use contact forms or intermediaries; writing directly tends to work best. if you’re reaching out about research, collaboration, teaching, or something adjacent that doesn’t yet have a clear category, you’re welcome to do so.
-    </p>
-
-    <p>
-      thoughtful messages receive thoughtful replies, sometimes slowly.
-    </p>
-
-    <div class="email-block">
-      aarav [at] qinara [dot] org
-    </div>
-
-  </main>
-
-  <footer>
-    copyright © aarav pillai. last revised january 2026.
-  </footer>
-
-</body>
-</html>
+.email-block{display:block;margin:24px 0;padding:22px;background:var(--ink);color:var(--lime);font:700 clamp(18px,3vw,26px) "Courier New",monospace;border:2px solid var(--line;)}.contact-note{padding:16px 18px;background:var(--cyan);border:1.5px solid var(--line);font-weight:800}
+</style></head><body><div class="browser"><div class="browser-bar"><span>aarav pillai / contact</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><nav aria-label="main navigation"><a href="/">home</a><a href="/research/" >research</a><a href="/writing/" >writing</a><a href="/photography/" >photography</a><a href="/contact/" aria-current="page">contact</a></nav><main><div class="page-heading"><span class="number">(04)</span><h1>contact</h1></div>
+<p class="lede">i’m easiest to reach by email. this site isn’t monitored in real time, and i don’t use contact forms or intermediaries; writing directly tends to work best. if you’re reaching out about research, collaboration, teaching, or something adjacent that doesn’t yet have a clear category, you’re welcome to do so.</p>
+<div class="contact-note">thoughtful messages receive thoughtful replies, sometimes slowly.</div>
+<div class="email-block">aarav [at] qinara [dot] org</div>
+</main></div><footer><span>copyright © aarav pillai</span><span>research / code / culture / otherwise</span><span>december 2026</span></footer></body></html>
