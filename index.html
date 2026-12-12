@@ -320,6 +320,26 @@ footer {
 .blog-cta{display:inline-block;padding:13px 18px;border:2px solid var(--line);background:var(--paper);font-weight:900;text-decoration:none;white-space:nowrap}
 .blog-cta:hover{background:var(--pink)}
 @media(max-width:650px){.blog-teaser{grid-template-columns:1fr}.blog-cta{justify-self:start}}
+
+/* botanical marginalia: a cabinet that has been quietly reclaimed by plants */
+.hero{background-image:radial-gradient(ellipse at 5% 92%,rgba(93,133,76,.10),transparent 28%),linear-gradient(90deg,transparent 49.9%,rgba(17,18,27,.09) 50%,transparent 50.1%)}
+.hero-copy{padding-top:clamp(38px,5vw,64px);padding-bottom:clamp(38px,5vw,64px)}
+.eyebrow{background:var(--blue);color:#fffef9;border-color:var(--line);margin:22px 0 18px;letter-spacing:.045em;box-shadow:4px 4px 0 var(--lime);transform:rotate(-1.2deg)}
+.hero-art{isolation:isolate}
+.hero-art:before,.hero-art:after{content:"";position:absolute;z-index:1;pointer-events:none;border:1.5px solid #426b45;opacity:.7}
+.hero-art:before{width:88%;height:86%;left:5%;top:8%;border-radius:48% 52% 42% 58% / 54% 38% 62% 46%;transform:rotate(-12deg)}
+.hero-art:after{width:78%;height:74%;right:1%;top:17%;border-radius:55% 45% 60% 40% / 44% 60% 40% 56%;transform:rotate(18deg)}
+.vinework{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vinework path{fill:none;stroke:#365f3b;stroke-width:4;stroke-linecap:round}
+.vinework .leaf{fill:#6f9859;stroke:#244b31;stroke-width:2}
+.vinework .leaf-light{fill:#a8bd72;stroke:#365f3b;stroke-width:2}
+.vinework .berry{fill:var(--pink);stroke:#244b31;stroke-width:1.5}
+.specimen-tag{position:absolute;z-index:5;left:5%;bottom:13%;padding:7px 9px;background:#f5f2e8;border:1.5px solid var(--line);font:10px "Courier New",monospace;transform:rotate(-5deg)}
+.art-caption{background:var(--paper);border-color:#365f3b;transform:rotate(3deg)}
+.art-block{background:#b7c98a}
+.orbit{border-color:#8cae68}
+@media(max-width:850px){.hero-art:before{width:90%;height:88%;left:5%;top:5%}.specimen-tag{left:4%;bottom:9%}}
+@media(max-width:460px){.eyebrow{font-size:10px;max-width:calc(100% - 12px)}.hero-art:before,.hero-art:after{opacity:.55}.specimen-tag{font-size:9px}}
 </style>
 </head>
 <body>
@@ -341,8 +361,8 @@ footer {
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">an independent researcher’s cabinet of curiosities</p>
         <h1 id="hero-title"><span>aarav</span><span class="surname">pillai</span></h1>
+        <p class="eyebrow">an independent researcher’s cabinet of curiosities</p>
         <p class="role">notes from the intersection of machines, culture, and being human.</p>
         <div class="quick-links" aria-label="quick links">
           <a href="/research/">research</a>
@@ -353,6 +373,27 @@ footer {
       </div>
 
       <div class="hero-art" aria-label="classical Greek goddess-inspired sculpture illustration">
+        <svg class="vinework" viewBox="0 0 600 650" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18 650 C72 560 8 492 76 416 S122 282 63 218 S45 93 112 28"/>
+          <path d="M584 642 C520 566 595 494 528 422 S476 302 548 230 S554 100 493 22"/>
+          <path d="M18 650 C95 630 106 584 124 535 M76 416 C130 421 146 393 158 354 M63 218 C116 226 137 194 141 164"/>
+          <path d="M584 642 C514 620 494 580 476 536 M528 422 C476 432 457 398 445 362 M548 230 C493 239 471 205 468 173"/>
+          <ellipse class="leaf" cx="92" cy="575" rx="13" ry="29" transform="rotate(-48 92 575)"/>
+          <ellipse class="leaf-light" cx="48" cy="515" rx="12" ry="26" transform="rotate(35 48 515)"/>
+          <ellipse class="leaf" cx="125" cy="394" rx="12" ry="27" transform="rotate(55 125 394)"/>
+          <ellipse class="leaf-light" cx="42" cy="318" rx="11" ry="25" transform="rotate(-35 42 318)"/>
+          <ellipse class="leaf" cx="109" cy="205" rx="13" ry="28" transform="rotate(48 109 205)"/>
+          <ellipse class="leaf-light" cx="79" cy="111" rx="11" ry="25" transform="rotate(-42 79 111)"/>
+          <ellipse class="leaf" cx="508" cy="576" rx="13" ry="29" transform="rotate(48 508 576)"/>
+          <ellipse class="leaf-light" cx="555" cy="512" rx="12" ry="26" transform="rotate(-35 555 512)"/>
+          <ellipse class="leaf" cx="478" cy="401" rx="12" ry="27" transform="rotate(-55 478 401)"/>
+          <ellipse class="leaf-light" cx="557" cy="320" rx="11" ry="25" transform="rotate(35 557 320)"/>
+          <ellipse class="leaf" cx="493" cy="205" rx="13" ry="28" transform="rotate(-48 493 205)"/>
+          <ellipse class="leaf-light" cx="523" cy="108" rx="11" ry="25" transform="rotate(42 523 108)"/>
+          <circle class="berry" cx="134" cy="350" r="5"/><circle class="berry" cx="146" cy="360" r="4"/>
+          <circle class="berry" cx="462" cy="350" r="5"/><circle class="berry" cx="450" cy="360" r="4"/>
+        </svg>
+        <span class="specimen-tag">fig. 01 / things that grow</span>
         <div class="art-block"></div>
         <div class="art-pink"></div>
         <div class="orbit"></div>
