@@ -44,7 +44,53 @@ h1,h2,h3,.page-heading h1,.blog-note h2{font-family:Georgia,"Times New Roman",se
 .card{background-image:linear-gradient(135deg,rgba(169,135,78,.055),transparent 55%)}
 hr,.rule{border-color:rgba(82,107,67,.55)}
 a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
-</style></head><body><div class="browser"><div class="browser-bar"><span>aarav pillai / photography</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><nav aria-label="main navigation"><a href="/">home</a><a href="/research/" >research</a><a href="/writing/" >writing</a><a href="/photography/" aria-current="page">photography</a><a href="/contact/" >contact</a><a href="/blog/">blog</a><a href="/games/">games</a></nav><main><div class="page-heading"><span class="number">(03)</span><h1>photography</h1></div>
+
+/* qif.exe design system — shared across every page */
+:root{--cream:#f1efe5;--paper:#fffdf5;--ink:#11172d;--blue:#2948e8;--pink:#ff4fa3;--cyan:#43d9dc;--lime:#d7f34a;--line:#151a31;--navy:#0d1328;--muted:#66708d}
+body{background:#f1efe5!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif!important}
+.browser{border:2px solid var(--line)!important;border-radius:3px!important;box-shadow:9px 10px 0 rgba(15,20,45,.17)!important;background:var(--paper)!important;overflow:hidden}
+.browser-bar{background:linear-gradient(90deg,#263fe0,#182b9b)!important;color:#fff!important;font:800 12px "Courier New",monospace!important;letter-spacing:.07em!important;min-height:48px!important}
+.browser-bar:before{content:"WELCOME.EXE  /  ";color:var(--lime)}
+nav{background:#e8eaf2!important;border-bottom:2px solid var(--line)!important;gap:8px!important}
+nav a{font:800 10px "Courier New",monospace!important;letter-spacing:.06em!important;border:1px solid transparent!important;padding:8px 10px!important}
+nav a:hover,nav a[aria-current=page]{background:var(--pink)!important;color:#10162c!important;border-color:var(--line)!important;box-shadow:2px 2px 0 var(--line)}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:-.055em!important}
+main{position:relative}
+.page-heading .number,.number,.eyebrow{background:var(--lime)!important;color:#11172d!important;border:1px solid var(--line)!important;box-shadow:3px 3px 0 var(--blue)!important}
+.card,.blog-note,.empty,.contact-note,.email-block{border:1.5px solid var(--line)!important;border-radius:2px!important;box-shadow:4px 4px 0 rgba(17,23,45,.13)!important}
+.card{background:#f4f1e7!important}a.inline-link{color:#263fe0!important}
+footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
+.browser:after{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--pink) 0 25%,var(--cyan) 25% 50%,var(--lime) 50% 75%,var(--blue) 75%)}
+.page-heading{border-bottom:1px solid #9aa3bd;padding-bottom:17px}.page-heading h1{font-weight:900!important}
+.sonic-herbarium{background:var(--navy)!important;color:#f7f2e5!important;border:2px solid var(--line)!important;border-radius:2px!important}
+.sonic-instrument{border:2px solid #7d8ab4!important;box-shadow:7px 7px 0 var(--pink)!important}
+.sonic-head h2{color:#fff!important;font-family:Arial,Helvetica,sans-serif!important}
+.sonic-leaf{border-radius:2px!important}.sonic-actions button{border-radius:2px!important}
+.photo-gallery img{border:2px solid var(--line)!important;box-shadow:3px 3px 0 rgba(17,23,45,.12)}
+.desktop-windows{padding:34px clamp(18px,4vw,48px) 42px;background:var(--navy);color:#f6f2e8;border-top:2px solid var(--line);position:relative;overflow:hidden}
+.desktop-windows:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 47px;opacity:.23;pointer-events:none}
+.desktop-label{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px;font:10px "Courier New",monospace;letter-spacing:.1em;color:var(--cyan)}
+.window-grid{position:relative;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:15px;align-items:start}
+.mini-window{min-width:0;background:#f1efe6;color:#11172d;border:2px solid #d9dcec;box-shadow:6px 7px 0 rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s}
+.mini-window:nth-child(2){margin-top:25px}.mini-window:nth-child(3){margin-top:49px}.mini-window:hover{transform:translateY(-5px);box-shadow:8px 12px 0 rgba(0,0,0,.38)}
+.mini-bar{height:31px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;background:#2948e8;color:white;font:9px "Courier New",monospace}
+.mini-dots{display:flex;gap:4px}.mini-dots i{width:7px;height:7px;border-radius:50%;background:var(--pink)}.mini-dots i:nth-child(2){background:var(--cyan)}.mini-dots i:nth-child(3){background:var(--lime)}
+.mini-content{padding:16px;min-height:160px}.mini-content small{font:9px "Courier New",monospace;color:#536080;letter-spacing:.08em}
+.mini-content h3{font-size:clamp(22px,2.7vw,34px)!important;line-height:.95;margin:11px 0 9px;font-weight:900}.mini-content p{font:11px/1.5 "Courier New",monospace;margin:0;color:#343c58}
+.mini-stat{display:flex;gap:6px;margin-top:15px}.mini-stat span{flex:1;padding:8px 4px;background:#e0e5f4;text-align:center;font:800 9px "Courier New",monospace}
+.mini-window:nth-child(2) .mini-bar{background:#18213e}.mini-window:nth-child(2) .mini-content h3{color:#2541db}.mini-window:nth-child(3) .mini-bar{background:#c83282}.mini-window:nth-child(3) .mini-content h3{color:#c83282}
+.folder-desk{position:relative;margin-top:30px;padding-top:19px;border-top:1px solid #65708d}.folder-title{margin:0 0 14px;font:10px "Courier New",monospace;letter-spacing:.1em;color:var(--lime)}
+.folder-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.desk-folder{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 5px 10px;min-height:94px;color:#fff;text-decoration:none;border:1px solid #687394;background:#1a2341;transition:transform .15s,background .15s}
+.desk-folder:hover,.desk-folder:focus-visible{transform:translateY(-4px);background:#293b80;outline:2px solid var(--cyan)}
+.folder-glyph{position:relative;width:36px;height:25px;background:var(--lime);border:1.5px solid #11172d;clip-path:polygon(0 18%,35% 18%,45% 0,100% 0,100% 100%,0 100%)}
+.desk-folder:nth-child(2n) .folder-glyph{background:var(--pink)}.desk-folder:nth-child(3n) .folder-glyph{background:var(--cyan)}.desk-folder span:last-child{font:9px "Courier New",monospace;text-align:center}
+.snowflake{position:fixed;top:-20px;z-index:9999;pointer-events:none;color:#fff;font:12px Arial,sans-serif;text-shadow:0 0 5px #7bd8ff,0 0 10px #fff;animation:snowfall linear forwards;opacity:.85}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.15}}
+@media(max-width:760px){.window-grid{grid-template-columns:1fr 1fr}.mini-window:nth-child(2),.mini-window:nth-child(3){margin-top:0}.mini-window:first-child{grid-column:1/-1}.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:460px){.window-grid{grid-template-columns:1fr}.mini-window:first-child{grid-column:auto}.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.desktop-windows{padding:25px 16px 30px}}
+@media(prefers-reduced-motion:reduce){.snowflake{display:none!important}.mini-window,.desk-folder{transition:none!important}}
+
+</style></head><body><div class="browser"><div class="browser-bar"><span>aarav pillai / photography</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><nav aria-label="main navigation"><a href="/" >home</a><a href="/research/" >research</a><a href="/writing/" >writing</a><a href="/photography/" aria-current="page">photography</a><a href="/games/" >games</a><a href="/blog/" >blog</a><a href="/contact/" >contact</a></nav><main><div class="page-heading"><span class="number">(03)</span><h1>photography</h1></div>
 <p class="lede">small studies of light, waiting, and things that did not know they were being remembered.</p>
 <hr class="rule"><section class="photo-gallery" aria-label="photography gallery">
 <img src="./images/photo1.jpg" alt="photograph 1" loading="lazy">
@@ -63,4 +109,5 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
 <img src="./images/photo14.jpg" alt="photograph 14" loading="lazy">
 <img src="./images/photo15.jpg" alt="photograph 15" loading="lazy">
 </section>
-</main></div><footer><span>copyright © aarav pillai</span><span>research / code / culture / otherwise</span><span>december 2026</span></footer></body></html>
+</main></div><footer><span>copyright © aarav pillai</span><span>research / code / culture / otherwise</span><span>december 2026</span></footer><script>(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const symbols=['✳','❄','·','✦'];let made=0;function flake(){if(made>38){document.querySelector('.snowflake')?.remove();made--;}const el=document.createElement('span');el.className='snowflake';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.setProperty('--drift',(Math.random()*90-45)+'px');const duration=9+Math.random()*10;el.style.animationDuration=duration+'s';el.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(el);made++;setTimeout(()=>{el.remove();made--;},duration*1000);}for(let i=0;i<14;i++)setTimeout(flake,i*250);setInterval(flake,650);})();</script>
+</body></html>
