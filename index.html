@@ -11,14 +11,14 @@
 body, body * { text-transform: lowercase !important; }
 
 :root {
-  --cream: #f5f2e8;
-  --paper: #fffef9;
-  --ink: #11121b;
-  --blue: #2948f0;
-  --pink: #ff58a8;
-  --cyan: #43dce8;
-  --lime: #d5ff35;
-  --line: #171824;
+  --cream: #eee9dc;
+  --paper: #faf7ef;
+  --ink: #29291f;
+  --blue: #53684b;
+  --pink: #9b5549;
+  --cyan: #d7d8c4;
+  --lime: #c5b58a;
+  --line: #37382e;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -122,7 +122,7 @@ h1 {
   text-transform: uppercase;
 }
 h1 span { display: block; }
-h1 span:first-child { width: fit-content; padding: 0 12px 9px 5px; color: var(--ink); background: var(--lime); }
+h1 span:first-child { width: fit-content; padding: 0 12px 9px 5px; color: var(--ink); background: transparent; font-style: italic; }
 h1 .surname { width: fit-content; margin-top: 13px; padding: 0; color: var(--ink); background: transparent; }
 .role {
   margin: 28px 0 32px;
@@ -410,34 +410,6 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
 @media(max-width:480px){.statue-game{bottom:1%}.game-terminal{width:97%;padding:7px}.clue-card{padding:6px}.game-prompt{margin:6px 2px}.memory-tile span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.memory-tile:hover,.memory-tile.selected{transform:none}}
 
-/* spectral instrument / y2k hardware */
-.statue-game{position:absolute;z-index:8;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,94%);display:block;pointer-events:none}
-.synth-console{pointer-events:auto;padding:9px;background:linear-gradient(145deg,#f7fbff,#cbd9f3);border:2px solid white;border-radius:9px;box-shadow:0 0 0 2px #2948f0,5px 6px 0 #ff58a8,0 12px 24px #11142b55;color:#111b59;font:10px/1.3 "Courier New",monospace}
-.synth-console .terminal-top{display:flex;justify-content:space-between;padding:6px 8px;background:linear-gradient(#6d91ff,#2948f0 55%,#1832c3);color:white;font-weight:bold;border-radius:4px}
-#synth-status{color:#d5ff35}.synth-display{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;padding:6px 9px;background:#101a55;border:2px inset #9bb4ff;color:#d5ff35}
-.synth-display small{display:block;color:#9eeeff;font-size:8px}.synth-display strong{font-size:19px;letter-spacing:.04em}.synth-display canvas{width:65%;height:42px}
-.synth-controls{display:grid;grid-template-columns:72px 1fr 1fr;gap:8px;align-items:center;margin:7px 0}
-.synth-controls label,.synth-actions label{display:grid;gap:3px;font-weight:bold}
-.synth-controls select{width:100%;padding:4px;border:1px solid #2948f0;background:linear-gradient(#fff,#dce7ff);color:#18245e;font:10px "Courier New",monospace}
-.synth-controls input,.synth-actions input{width:100%;accent-color:#2948f0;height:12px}
-.synth-controls output{color:#2948f0;font-weight:bold}
-.synth-keys{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:48px}
-.synth-keys button{border:1px solid #2948f0;border-radius:0 0 4px 4px;background:linear-gradient(#fff 0%,#e8efff 75%,#b8c9ef 100%);box-shadow:inset 0 1px white,0 3px 0 #8094c9;color:#17265e;font:bold 11px "Courier New",monospace;cursor:pointer}
-.synth-keys button:active,.synth-keys button.active{transform:translateY(2px);background:linear-gradient(#ffdbf0,#ff58b8);box-shadow:0 1px 0 #a51e70}
-.step-label{display:flex;justify-content:space-between;margin:8px 0 4px;color:#2948f0;font-weight:bold}
-.step-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
-.step-grid button{height:18px;border:1px solid #2948f0;background:linear-gradient(#fff,#c9d8ff);box-shadow:inset 0 1px white,0 2px 0 #8799c5;cursor:pointer}
-.step-grid button.active{background:linear-gradient(#efff91,#d5ff35);box-shadow:0 0 9px #d5ff35}
-.step-grid button.playing{outline:2px solid #ff58b8;outline-offset:1px}
-.synth-actions{display:flex;align-items:end;gap:6px;margin-top:8px}
-.synth-actions button{padding:6px 8px;border:1px solid #2948f0;background:linear-gradient(#fff,#d4dff5);color:#18245e;font:bold 9px "Courier New",monospace}
-.synth-actions button.primary{background:linear-gradient(#ffb9e2,#ff58b8);border-color:#c32d87}
-.synth-actions label{margin-left:auto;min-width:90px;font-size:9px}
-.synth-foot{margin:7px 0 0;color:#43518a;font-size:9px;text-align:center;letter-spacing:.03em}
-.statue-note{display:none}
-@media(max-width:850px){.statue-game{width:min(420px,97%);bottom:6px}.synth-console{padding:7px}.synth-display{margin:5px 0}.synth-keys{height:42px}}
-@media(max-width:480px){.hero-art{min-height:530px}.statue-game{width:98%;bottom:5px}.synth-console{padding:6px}.synth-controls{grid-template-columns:60px 1fr 1fr;gap:5px}.synth-keys{height:38px}.synth-actions{gap:4px}.synth-actions button{padding:5px 6px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.synth-keys button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -462,7 +434,7 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
       <div class="hero-copy">
         <h1 id="hero-title"><span>aarav</span><span class="surname">pillai</span></h1>
         <p class="eyebrow">an independent researcher’s cabinet of curiosities</p>
-        <p class="role">technologist / writer / budding ceramicist.</p>
+        <p class="role">technologist, writer &amp; maker of things.</p>
         <div class="quick-links" aria-label="quick links">
           <a href="/research/">research</a>
           <a href="/writing/">writing</a>
@@ -471,7 +443,7 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
         </div>
       </div>
 
-      <div class="hero-art" aria-label="classical Greek goddess-inspired sculpture illustration">
+      <div class="hero-art" aria-label="a classical marble figure among botanical studies">
         <svg class="vinework" viewBox="0 0 600 650" preserveAspectRatio="none" aria-hidden="true">
           <path d="M18 650 C72 560 8 492 76 416 S122 282 63 218 S45 93 112 28"/>
           <path d="M584 642 C520 566 595 494 528 422 S476 302 548 230 S554 100 493 22"/>
@@ -492,11 +464,9 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
           <circle class="berry" cx="134" cy="350" r="5"/><circle class="berry" cx="146" cy="360" r="4"/>
           <circle class="berry" cx="462" cy="350" r="5"/><circle class="berry" cx="450" cy="360" r="4"/>
         </svg>
-        <span class="specimen-tag">fig. 01 / things that grow</span>
+        <span class="specimen-tag">field notes / 01</span>
         <div class="art-block">
-        <div class="statue-game" id="statue-synth">
-          <div class="synth-console">
-            <div class="terminal-top"><span>qinārā / spectral instrument</span><span id="synth-status">audio offline</span></div>
+        </div>
             <div class="synth-display"><div><small>live oscillator / hz</small><strong id="synth-frequency">—</strong></div><canvas id="synth-scope" width="280" height="48" aria-label="live audio visualiser"></canvas></div>
             <div class="synth-controls">
               <label>wave <select id="synth-wave"><option value="sawtooth">saw</option><option value="sine">sine</option><option value="square">square</option><option value="triangle">tri</option></select></label>
@@ -518,7 +488,7 @@ iv>
         <div class="art-pink"></div>
         <div class="orbit"></div>
         <span class="star" aria-hidden="true">✳</span>
-        <span class="art-caption">a study in many selves / 001</span>
+        <span class="art-caption">the figure in the garden / plate 01</span>
         <svg class="goddess" viewBox="0 0 600 650" role="img" aria-labelledby="goddess-title">
           <title id="goddess-title">stylised classical Greek goddess bust</title>
           <defs>
@@ -625,53 +595,6 @@ iv>
 
 
 
-<script>
-(function(){
- const root=document.getElementById('statue-synth');if(!root)return;
- const ctxType=window.AudioContext||window.webkitAudioContext;
- let ctx=null,master=null,filter=null,analyser=null,active={},timer=null,stepIndex=0;
- const sequence=[0,4,7,12,7,4,2,0],steps=[...root.querySelectorAll('[data-step]')];
- const status=root.querySelector('#synth-status'),freq=root.querySelector('#synth-frequency'),scope=root.querySelector('#synth-scope'),canvas=scope.getContext('2d');
- function boot(){
-  if(!ctxType){status.textContent='web audio unavailable';return null;}
-  if(!ctx){ctx=new ctxType();master=ctx.createGain();filter=ctx.createBiquadFilter();analyser=ctx.createAnalyser();analyser.fftSize=256;filter.type='lowpass';filter.frequency.value=+root.querySelector('#synth-cutoff').value;filter.Q.value=+root.querySelector('#synth-res').value;master.gain.value=.22;filter.connect(analyser);analyser.connect(master);master.connect(ctx.destination);draw();}
-  if(ctx.state==='suspended')ctx.resume();status.textContent='signal online';return ctx;
- }
- function draw(){
-  if(!analyser)return;const data=new Uint8Array(analyser.frequencyBinCount);
-  function frame(){if(!analyser)return;requestAnimationFrame(frame);analyser.getByteTimeDomainData(data);canvas.clearRect(0,0,scope.width,scope.height);canvas.beginPath();for(let i=0;i<data.length;i++){const x=i/(data.length-1)*scope.width,y=data[i]/255*scope.height;i?canvas.lineTo(x,y):canvas.moveTo(x,y);}canvas.strokeStyle='#d5ff35';canvas.lineWidth=2;canvas.stroke();}
-  requestAnimationFrame(frame);
- }
- function noteOn(semi,id){
-  const audio=boot();if(!audio)return;noteOff(id);
-  const osc=ctx.createOscillator(),amp=ctx.createGain();osc.type=root.querySelector('#synth-wave').value;const hz=110*Math.pow(2,semi/12);
-  osc.frequency.value=hz;amp.gain.setValueAtTime(.0001,ctx.currentTime);amp.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+.025);
-  osc.connect(amp);amp.connect(filter);osc.start();active[id]={osc,amp};freq.textContent=hz.toFixed(1);return hz;
- }
- function noteOff(id){const v=active[id];if(!v)return;v.amp.gain.cancelScheduledValues(ctx.currentTime);v.amp.gain.setTargetAtTime(.0001,ctx.currentTime,.06);v.osc.stop(ctx.currentTime+.25);delete active[id];}
- const keys=[...root.querySelectorAll('[data-key]')];
- keys.forEach(k=>{
-  const id='key'+k.dataset.key;
-  const down=e=>{e.preventDefault();k.classList.add('active');noteOn(+k.dataset.key,id);};
-  const up=()=>{k.classList.remove('active');noteOff(id);};
-  k.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>k.addEventListener(ev,up));
- });
- root.querySelector('#synth-cutoff').addEventListener('input',e=>{root.querySelector('#cutoff-value').textContent=e.target.value;if(filter)filter.frequency.setTargetAtTime(+e.target.value,ctx.currentTime,.02);});
- root.querySelector('#synth-res').addEventListener('input',e=>{root.querySelector('#res-value').textContent=e.target.value;if(filter)filter.Q.setTargetAtTime(+e.target.value,ctx.currentTime,.02);});
- root.querySelector('#synth-wave').addEventListener('change',()=>{Object.keys(active).forEach(noteOff);});
- steps.forEach((b,i)=>b.addEventListener('click',()=>b.classList.toggle('active')));
- function stop(){if(timer)clearInterval(timer);timer=null;steps.forEach(b=>b.classList.remove('playing'));status.textContent='signal online';}
- root.querySelector('#synth-play').addEventListener('click',()=>{
-  boot();stop();stepIndex=0;const bpm=+root.querySelector('#synth-tempo').value;root.querySelector('#synth-bpm').textContent=bpm+' bpm';
-  const tick=()=>{steps.forEach(b=>b.classList.remove('playing'));const b=steps[stepIndex];b.classList.add('playing');if(b.classList.contains('active')){noteOn(sequence[stepIndex],'seq');setTimeout(()=>noteOff('seq'),180);}stepIndex=(stepIndex+1)%8;};
-  tick();timer=setInterval(tick,60000/bpm/2);status.textContent='sequencer running';
- });
- root.querySelector('#synth-stop').addEventListener('click',()=>{stop();Object.keys(active).forEach(noteOff);});
- root.querySelector('#synth-tempo').addEventListener('input',e=>root.querySelector('#synth-bpm').textContent=e.target.value+' bpm');
- const statue=root.querySelector('~ .goddess');
- const art=document.querySelector('.hero-art');
- if(art){art.addEventListener('click',e=>{if(e.target.closest('.synth-console'))return;const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;const semi=Math.max(0,Math.min(12,Math.round(x*12)));noteOn(semi,'statue');setTimeout(()=>noteOff('statue'),320);});}
-})();
-</script>
+
 </body>
 </html>
