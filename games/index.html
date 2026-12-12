@@ -384,6 +384,47 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
 .sonic-credit{margin-top:20px;padding-top:14px;border-top:1px solid rgba(82,107,67,.4);font:11px/1.6 "Courier New",monospace;color:#454c3c}
 .sonic-credit a{text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:720px){.sonic-layout{grid-template-columns:1fr}.sonic-instrument{min-height:265px}.sonic-head{flex-direction:column}.sonic-head .specimen-no{text-align:left}}
+
+/* a little midnight magic, without losing the machine */
+:root{--night:#10172b;--moss:#718c5b;--moon:#e8e5c9;--ghost:#b8c8a0;--violet:#8c72d8}
+body{background-color:#12182b;background-image:radial-gradient(ellipse at 15% 8%,rgba(105,126,82,.24),transparent 30%),radial-gradient(ellipse at 88% 75%,rgba(140,114,216,.18),transparent 32%),repeating-linear-gradient(0deg,rgba(216,219,184,.025) 0,rgba(216,219,184,.025) 1px,transparent 1px,transparent 5px)}
+.browser{border:3px double #24283a;box-shadow:0 0 0 1px #a9874e,0 0 32px #8c72d833,10px 12px 0 #080d19;background:#f3efdf}
+.browser-bar{background:linear-gradient(90deg,#141a32,#253d82 52%,#141a32);color:#e9e7d3}
+.browser-bar:before{content:"✳  " ;color:#d5ff35}
+nav{background:#e9e2cf}
+nav a{font-family:"Courier New",monospace;letter-spacing:.07em}
+nav a[aria-current="page"]{background:#d5ff35}
+.games-intro{position:relative;overflow:hidden;min-height:240px;padding:clamp(30px,5vw,58px);background:radial-gradient(ellipse at 84% 35%,#d8dfc4 0,transparent 38%),linear-gradient(115deg,#f3efdf,#e8e4d2);border-bottom:3px double #526b43}
+.games-intro:after{content:"✳  ✧  ☾  ✧  ✳";position:absolute;right:5%;bottom:20px;color:#718c5b;font:22px Georgia,serif;letter-spacing:.4em;opacity:.8;transform:rotate(-8deg)}
+.games-intro .eyebrow{background:#19284e;color:#eff0d9;border-color:#a9874e;box-shadow:4px 4px 0 #d5ff35}
+.games-intro h1{font-family:Georgia,serif;font-weight:500;font-style:italic;letter-spacing:-.075em;color:#202a35}
+.games-intro p:last-child{max-width:420px;font:12px/1.5 "Courier New",monospace;color:#52614b}
+.sonic-herbarium{background:radial-gradient(ellipse at 50% 45%,#26395a 0,#17213b 70%);color:#f1eedb;border-top:3px double #a9874e;border-bottom:3px double #a9874e}
+.sonic-herbarium:before{inset:10px;border:1px solid #a9874e66}
+.sonic-head h2{font-size:clamp(34px,5vw,58px);font-weight:500;color:#f0edda;text-shadow:0 0 18px #b6c88a55}
+.sonic-head .kicker,.sonic-head .specimen-no{color:#c6d6a4}
+.sonic-instrument{border:1px solid #b4c28b;background:radial-gradient(ellipse at 50% 30%,#344d64,#11182b 78%);box-shadow:inset 0 0 35px #a6c78320,0 0 20px #a6c78320}
+.sonic-screenbar{color:#d5ff9b;border-bottom-color:#a6c78355}
+.sonic-plant{min-height:220px}
+.sonic-stem{height:120px;width:4px;background:#8eae6e;box-shadow:0 0 10px #a8d17b77}
+.sonic-leaves{height:190px}
+.sonic-leaf{min-width:68px;min-height:44px;border:1px solid #c2d99b;background:linear-gradient(145deg,#668a5b,#294c48);box-shadow:inset 0 0 10px #d5ff3520,0 0 10px #a8c77b25;color:#f4f1dc}
+.sonic-leaf:hover,.sonic-leaf:focus-visible{background:#d5ff35;color:#18233a;box-shadow:0 0 24px #d5ff35aa}
+.sonic-leaf.played{background:#d5ff35;color:#18233a;box-shadow:0 0 28px #d5ff35aa}
+.sonic-side .kicker{color:#d5ff9b}
+.sonic-side p{color:#e3e2cf;font-size:12px}
+.sonic-sequence{background:#0d1527;border:1px solid #a6c783;color:#d5ff9b}
+.sonic-actions button{border:1px solid #a6c783;background:#e8e4d2;color:#18233a}
+.sonic-actions button.primary{background:#d5ff35;color:#18233a}
+.sonic-credit{border-top-color:#a6c78366;color:#d7ddc5}
+.sonic-credit a{color:#d5ff9b}
+.sonic-credit strong{color:#fff}
+.magic-mote{position:fixed;z-index:99;pointer-events:none;width:6px;height:6px;border-radius:50%;background:#e7f4a1;box-shadow:0 0 8px 3px #c9f47a99;animation:mote-fade .75s ease-out forwards}
+.magic-mote:after{content:"✧";position:absolute;left:-4px;top:-7px;color:#e9e9bd;font:12px Georgia,serif}
+@keyframes mote-fade{to{transform:translate(var(--drift-x),var(--drift-y)) scale(0);opacity:0}}
+.magic-cursor{cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 27L23 7l3 3L8 29z' fill='%23d5ff35' stroke='%2310182b' stroke-width='1.5'/%3E%3Cpath d='M23 7l2-5 2 5 5 2-5 2-2 5-2-5-5-2z' fill='%23ff58a8' stroke='%2310182b' stroke-width='1'/%3E%3C/svg%3E") 5 26, auto}
+@media(hover:hover) and (pointer:fine){body,.browser,button,a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 27L23 7l3 3L8 29z' fill='%23d5ff35' stroke='%2310182b' stroke-width='1.5'/%3E%3Cpath d='M23 7l2-5 2 5 5 2-5 2-2 5-2-5-5-2z' fill='%23ff58a8' stroke='%2310182b' stroke-width='1'/%3E%3C/svg%3E") 5 26, auto}}
+@media(prefers-reduced-motion:reduce){.magic-mote{display:none!important}}
 </style>
 <style>
 .games-intro{padding:clamp(28px,5vw,56px);border-bottom:2px solid var(--line);background:var(--paper)}
@@ -402,7 +443,7 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
 <header class="games-intro">
 <p class="eyebrow">interactive experiments / playable curiosities</p>
 <h1>the games room.</h1>
-<p>little instruments, strange interfaces and playful experiments at the intersection of nature, music and technology. this is a workbench; please touch the exhibits.</p>
+<p>strange little instruments for curious hands. touch the exhibits.</p>
 </header>
 <section class="sonic-herbarium" id="sonic-herbarium" aria-labelledby="sonic-title">
       <div class="sonic-head">
@@ -426,12 +467,12 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
           <div class="sonic-readout"><span>tap the leaves to compose</span><span id="sonic-count" aria-live="polite">0 notes collected</span></div>
         </div>
         <div class="sonic-side">
-          <div><p class="kicker">a small experiment in bio-music</p><p>each leaf is tuned to a note. tap a few in sequence and grow a little melody; replay it, change it, or let it remain gloriously strange. sound begins only when you interact.</p><p><strong>under the leaves:</strong> a hand-coded synthesiser using the browser’s web audio api; no ai model is running the instrument. the browser generates each tone in real time.</p></div>
+          <div><p class="kicker">a plant that remembers sound</p><p>tap the leaves. make a tiny spell. play it back.</p></div>
           <div class="sonic-sequence" id="sonic-sequence" aria-live="polite">your melody will appear here…</div>
           <div class="sonic-actions"><button class="primary" id="sonic-play" type="button">replay sequence ↗</button><button id="sonic-clear" type="button">clear garden</button></div>
         </div>
       </div>
-      <div class="sonic-credit"><strong>a note on inspiration:</strong> this little experiment is a love letter to björk’s <em>biophilia</em>, a project that brought music, natural phenomena, science and interactive technology into the same imaginative ecosystem. it helped shape how i think about creative research; its symbol is tattooed on me, quite literally. <a href="https://www.moma.org/collection/works/179295" target="_blank" rel="noopener noreferrer">read about biophilia at moma ↗</a>.</div>
+      <div class="sonic-credit"><strong>grown from:</strong> björk’s <em>biophilia</em> ♡ a formative project in my research life; its symbol lives on my skin. <a href="https://www.moma.org/collection/works/179295" target="_blank" rel="noopener noreferrer">moma ↗</a><span class="tech-note"> / hand-coded with the web audio api. no ai model; just oscillators, filters and a little mischief.</span></div>
     </section>
 </main>
 </div>
