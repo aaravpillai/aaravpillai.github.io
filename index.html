@@ -459,33 +459,33 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 
 
 
-/* editorial thesis data story */
-.thesis-atlas{background:#f3f0e5;color:#171a2d;border-block:2px solid #171a2d;overflow:hidden}
-.atlas-heading{padding:clamp(28px,5vw,62px);display:flex;justify-content:space-between;gap:30px;align-items:end;border-bottom:1px solid #b8b4a7}
-.atlas-kicker,.atlas-label{display:block;font:11px "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase;color:#61734e;margin:0 0 15px}
-.atlas-heading h2{font-size:clamp(42px,7vw,88px);letter-spacing:-.075em;line-height:.88;margin:0;font-weight:900}
-.atlas-deck{font:15px/1.5 "Courier New",monospace;max-width:470px;margin:20px 0 0}
-.atlas-index{font:10px "Courier New",monospace;text-align:right;display:grid;gap:8px;white-space:nowrap}.atlas-index strong{font:700 25px Arial}
-.atlas-cohort,.atlas-duration,.atlas-sounds,.atlas-suppression,.atlas-models{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(25px,5vw,70px);padding:clamp(28px,5vw,62px);border-bottom:1px solid #b8b4a7;align-items:center}
-.atlas-cohort-copy h3,.duration-copy h3,.sounds-copy h3,.atlas-suppression h3,.models-copy h3{font-size:clamp(30px,4vw,48px);letter-spacing:-.065em;line-height:.94;margin:0 0 18px}
-.atlas-cohort-copy p,.duration-copy p,.sounds-copy p,.atlas-suppression p,.models-copy p{font:13px/1.65 "Courier New",monospace;max-width:44ch}
-.cohort-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px}.cohort-stats div{display:grid;gap:4px}.cohort-stats strong{font-size:24px;letter-spacing:-.05em}.cohort-stats span,.graphic-note,.duration-caption{font:10px "Courier New",monospace;text-transform:uppercase;color:#67675c}
-.cohort-graphic svg{width:100%;display:block}.graphic-note{text-align:right}
-.atlas-duration{background:#e7e8d9}.duration-visual{padding:20px 0}.duration-top{display:flex;justify-content:space-between;align-items:end;font:11px "Courier New",monospace;text-transform:uppercase}.duration-top strong{font:800 40px Arial;letter-spacing:-.06em}.duration-top small{font:10px "Courier New",monospace;letter-spacing:0}
-.duration-track{height:34px;margin:35px 0 12px;position:relative;background:repeating-linear-gradient(90deg,#d2d1c2 0,#d2d1c2 1px,transparent 1px,transparent 10%);border-bottom:2px solid #171a2d}
-.duration-range{position:absolute;left:10%;width:80%;height:14px;top:9px;background:#36cbd0;border:1px solid #171a2d}
-.duration-median{position:absolute;left:35%;height:38px;top:-3px;width:3px;background:#ef4b9b;border:1px solid #171a2d}
-.duration-min,.duration-max{position:absolute;top:27px;font:11px "Courier New",monospace}.duration-min{left:10%}.duration-max{right:10%}
-.duration-axis{display:flex;justify-content:space-between;font:10px "Courier New",monospace;color:#666}.duration-caption{margin-top:24px}
-.atlas-caveat{font:10px/1.55 "Courier New",monospace!important;color:#69695e;margin-top:18px}
-.atlas-sounds{background:#f3f0e5}.sound-orbit svg{width:100%;display:block}.sound-caption{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sound-caption span{border:1px solid #a9a694;padding:6px 8px;font:10px "Courier New",monospace}
-.atlas-suppression{background:#171a2d;color:#f3f0e5}.atlas-suppression .atlas-label{color:#d1e56a}.atlas-suppression p{color:#d4d1c7}
-.suppression-visual{display:grid;grid-template-columns:1fr 1fr;gap:20px}.suppression-half{border-top:2px solid #ef4b9b;padding-top:15px;display:grid;gap:9px}.suppression-half:nth-child(2){border-color:#36cbd0}.suppression-half strong{font-size:clamp(45px,6vw,72px);line-height:1;letter-spacing:-.07em}.suppression-half>span{font:11px/1.45 "Courier New",monospace;max-width:24ch;color:#d4d1c7}
-.mini-people{display:flex;gap:8px;margin-top:8px}.mini-people i{display:block;width:24px;height:38px;border-radius:14px 14px 5px 5px;background:#ef4b9b;position:relative}.mini-people i:before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#f3f0e5;top:-17px;left:5px}.mini-people.cyan i{background:#36cbd0}
-.atlas-models{grid-template-columns:.7fr 1.3fr;background:#e7e8d9}.model-legend{display:flex;gap:18px;flex-wrap:wrap;font:10px "Courier New",monospace;margin-top:24px}.model-legend span{display:flex;align-items:center;gap:7px}.model-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-ddsp{background:#ef4b9b}.legend-fourier{background:#249da7}
-.model-chart svg{width:100%;overflow:visible}.model-medians{display:flex;gap:35px;margin-top:6px}.model-medians div{display:grid;gap:3px}.model-medians strong{font-size:28px;letter-spacing:-.05em}.model-medians span{font:10px "Courier New",monospace;text-transform:uppercase;color:#67675c}
-.atlas-footer{display:flex;justify-content:space-between;gap:15px;padding:14px clamp(28px,5vw,62px);font:10px "Courier New",monospace;text-transform:uppercase;color:#68685d}
-@media(max-width:700px){.atlas-heading{align-items:start}.atlas-index{display:none}.atlas-cohort,.atlas-duration,.atlas-sounds,.atlas-suppression,.atlas-models{grid-template-columns:1fr;gap:20px}.cohort-graphic{margin-top:0}.atlas-models{overflow:hidden}.model-chart{min-width:0}.model-chart svg{min-width:460px}.atlas-footer{font-size:8px}.suppression-visual{gap:12px}}
+
+/* compact interactive thesis feature */
+.thesis-mini{background:#f3f0e5;color:#171a2d;border-block:2px solid #171a2d;padding:16px clamp(18px,4vw,52px) 20px;overflow:hidden}
+.thesis-mini-top,.thesis-mini-source,.thesis-mini-bottom,.thesis-art-label,.thesis-art-caption{display:flex;justify-content:space-between;gap:14px;font:10px "Courier New",monospace;letter-spacing:.07em;text-transform:uppercase}
+.thesis-mini-top{padding-bottom:12px;border-bottom:1px solid #b8b4a7;color:#68685d}
+.thesis-mini-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,58px);align-items:center;padding:clamp(20px,3vw,38px) 0 10px}
+.thesis-mini-kicker{font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.12em;color:#61734e;margin:0 0 12px}
+.thesis-mini-copy h2{font-size:clamp(32px,4.4vw,57px);letter-spacing:-.075em;line-height:.91;margin:0 0 14px;font-weight:900}
+.thesis-mini-intro{font:13px/1.55 "Courier New",monospace;max-width:43ch;margin:0 0 22px}
+.thesis-mini-tabs{display:flex;flex-wrap:wrap;border-top:1px solid #b8b4a7}
+.thesis-tab{appearance:none;background:transparent;border:0;border-bottom:1px solid #b8b4a7;color:#171a2d;padding:11px 10px 11px 0;margin-right:18px;font:700 12px Arial,sans-serif;cursor:pointer}
+.thesis-tab span{font:9px "Courier New",monospace;color:#777;margin-left:6px}
+.thesis-tab.is-active{color:#d12e7e;border-bottom:2px solid #d12e7e}
+.thesis-mini-detail{font:12px/1.65 "Courier New",monospace;min-height:78px;max-width:52ch;margin:15px 0}
+.thesis-mini-source{justify-content:flex-start;flex-wrap:wrap;border-top:1px solid #b8b4a7;padding-top:10px;color:#68685d;font-size:9px}
+.thesis-mini-art{background:#e5e7d8;border:1px solid #171a2d;padding:13px 16px 11px;position:relative;min-width:0}
+.thesis-art-label{color:#68685d;font-size:9px}
+.thesis-wave-art{display:block;width:100%;height:auto;max-height:260px;margin:3px auto}
+.wave-lines path{transition:d .6s ease}
+.wave-nodes circle{transition:cy .6s ease,r .6s ease}
+.wave-spark{transform-origin:260px 95px;animation:thesis-pulse 3s ease-in-out infinite}
+.thesis-art-caption{align-items:center;justify-content:flex-start;color:#68685d;font-size:9px;border-top:1px solid #b8b4a7;padding-top:10px}
+.art-arrow{font-size:18px;color:#d12e7e}
+.thesis-mini-bottom{border-top:1px solid #b8b4a7;padding-top:10px;margin-top:10px;color:#68685d;font-size:9px}
+@keyframes thesis-pulse{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+@media(max-width:720px){.thesis-mini-grid{grid-template-columns:1fr;gap:16px}.thesis-mini-art{max-width:100%}.thesis-wave-art{max-height:210px}.thesis-mini-detail{min-height:0}.thesis-tab{margin-right:12px}}
+@media(prefers-reduced-motion:reduce){.wave-spark{animation:none}}
 
 </style>
 </head>
@@ -592,38 +592,38 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
     </section>
 
 
-    <section class="thesis-atlas" aria-labelledby="atlas-title">
-  <header class="atlas-heading">
-    <div><p class="atlas-kicker">field study / msc thesis / 2022</p><h2 id="atlas-title">the shape of a stim.</h2><p class="atlas-deck">six autistic adults. sound, movement, music, and the small negotiations of everyday life.</p></div>
-    <div class="atlas-index"><span>research notes</span><strong>01—06</strong></div>
-  </header>
-
-  <div class="atlas-cohort">
-    <div class="atlas-cohort-copy"><span class="atlas-label">01 / the people</span><h3>six voices.<br>not one story.</h3><p>Six autistic adults took part in the study. A deliberately small, exploratory sample; each dot represents one participant.</p><div class="cohort-stats"><div><strong>22–37</strong><span>age range</span></div><div><strong>25</strong><span>median age</span></div><div><strong>3 / 3</strong><span>formal / self-diagnosis</span></div></div></div>
-    <div class="cohort-graphic" role="img" aria-label="Six individual participant marks, arranged as a constellation"><svg viewBox="0 0 520 300" aria-hidden="true"><path d="M52 150 Q150 10 250 150 T468 150 M52 150 Q150 290 250 150 T468 150" fill="none" stroke="#8b9b72" stroke-width="1.5" stroke-dasharray="3 8"/><g fill="#f0ede1" stroke="#1b2035" stroke-width="2"><circle cx="82" cy="145" r="24"/><circle cx="170" cy="77" r="24"/><circle cx="260" cy="150" r="24"/><circle cx="350" cy="77" r="24"/><circle cx="438" cy="145" r="24"/><circle cx="260" cy="246" r="24"/></g><g fill="#ef4b9b"><path d="M82 128l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/><path d="M170 60l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/><path d="M260 133l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/></g><g fill="#36cbd0"><circle cx="350" cy="77" r="9"/><circle cx="438" cy="145" r="9"/><circle cx="260" cy="246" r="9"/></g><g fill="#1b2035" font-family="Courier New" font-size="11" text-anchor="middle"><text x="82" y="190">01</text><text x="170" y="122">02</text><text x="260" y="195">03</text><text x="350" y="122">04</text><text x="438" y="190">05</text><text x="260" y="291">06</text></g></svg><p class="graphic-note">six participants / one exploratory study</p></div>
+    <section class="thesis-mini" aria-labelledby="thesis-mini-title">
+  <div class="thesis-mini-top"><span>msc thesis / creative machine learning / 2022</span><span>01—03 / field notes</span></div>
+  <div class="thesis-mini-grid">
+    <div class="thesis-mini-copy">
+      <p class="thesis-mini-kicker">a little research, in sound</p>
+      <h2 id="thesis-mini-title">what if a sound<br>could become a stim?</h2>
+      <p class="thesis-mini-intro">an exploration of timbre transfer as a creative music-making tool to support autistic stimming.</p>
+      <div class="thesis-mini-tabs" role="tablist" aria-label="Explore the thesis">
+        <button type="button" class="thesis-tab is-active" role="tab" aria-selected="true" data-panel="question">the question <span>01</span></button>
+        <button type="button" class="thesis-tab" role="tab" aria-selected="false" data-panel="method">the experiment <span>02</span></button>
+        <button type="button" class="thesis-tab" role="tab" aria-selected="false" data-panel="finding">what emerged <span>03</span></button>
+      </div>
+      <p class="thesis-mini-detail" id="thesis-mini-detail" aria-live="polite">Could the sounds autistic people find themselves repeating — a rhythm, a bird call, a passing machine — become material for making music, rather than something to suppress?</p>
+      <p class="thesis-mini-source">six autistic adults · interviews + usability tests · exploratory study</p>
+    </div>
+    <div class="thesis-mini-art">
+      <div class="thesis-art-label"><span id="thesis-art-step">01 / listen</span><span>sound → form</span></div>
+      <svg class="thesis-wave-art" viewBox="0 0 520 360" role="img" aria-label="An abstract sound waveform transforming into a musical pattern">
+        <defs><linearGradient id="waveGrad" x1="0" x2="1"><stop offset="0" stop-color="#ef4b9b"/><stop offset="1" stop-color="#36cbd0"/></linearGradient></defs>
+        <path class="wave-orbit" d="M35 180 C110 25 190 25 260 180 S410 335 485 180" fill="none" stroke="#8b9b72" stroke-width="1.5" stroke-dasharray="3 8"/>
+        <g class="wave-lines" fill="none" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round">
+          <path d="M25 180 Q42 180 50 180 T75 180 T100 180 T125 180 T150 180 T175 180 T200 180 T225 180 T250 180 T275 180 T300 180 T325 180 T350 180 T375 180 T400 180 T425 180 T450 180 T475 180 T495 180"/>
+          <path d="M25 180 Q50 105 75 180 T125 180 T175 180 T225 180 T275 180 T325 180 T375 180 T425 180 T475 180" opacity=".5"/>
+        </g>
+        <g class="wave-nodes" fill="#171a2d" stroke="#f3f0e5" stroke-width="4"><circle cx="72" cy="180" r="12"/><circle cx="174" cy="180" r="12"/><circle cx="276" cy="180" r="12"/><circle cx="378" cy="180" r="12"/><circle cx="478" cy="180" r="12"/></g>
+        <g class="wave-spark" fill="#ef4b9b"><path d="M260 60l8 22 23 1-18 14 7 22-20-13-20 13 7-22-18-14 23-1z"/></g>
+        <g fill="#171a2d" font-family="Courier New" font-size="11"><text x="25" y="320">FIELD RECORDING</text><text x="495" y="340" text-anchor="end">TIMBRE TRANSFER</text></g>
+      </svg>
+      <div class="thesis-art-caption"><span>input / everyday sound</span><span class="art-arrow">↗</span><span>output / new timbre</span></div>
+      <div class="thesis-mini-bottom"><span>an unfinished instrument for curious ears</span><span>ual / london</span></div>
+    </div>
   </div>
-
-  <div class="atlas-duration">
-    <div class="duration-copy"><span class="atlas-label">02 / time spent stimming</span><h3>not an occasional thing.</h3><p>Every participant described stimming daily. Reported estimates ranged from one to nine hours; the median was three and a half.</p><p class="atlas-caveat">These are participant estimates, not continuous measurements. Some stimming happened subconsciously or alongside other activities.</p></div>
-    <div class="duration-visual"><div class="duration-top"><span>reported daily duration</span><strong>3.5h <small>median</small></strong></div><div class="duration-track"><span class="duration-range"></span><span class="duration-median"></span><span class="duration-min">1h</span><span class="duration-max">9h</span></div><div class="duration-axis"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 hours</span></div><div class="duration-caption">range reported across six participants</div></div>
-  </div>
-
-  <div class="atlas-sounds">
-    <div class="sounds-copy"><span class="atlas-label">03 / an everyday sound atlas</span><h3>the world, remixed.</h3><p>Participants described finding rhythm and satisfaction in sounds that might otherwise pass unnoticed.</p><p class="atlas-caveat">These are examples discussed in interviews, not a ranked list or frequency count.</p></div>
-    <div class="sound-orbit">
-      <svg viewBox="0 0 620 390" role="img" aria-label="Illustrated sound map connecting everyday sounds mentioned in the interviews"><g fill="none" stroke="#929d75" stroke-width="1.5"><ellipse cx="310" cy="190" rx="265" ry="142" transform="rotate(-12 310 190)"/><ellipse cx="310" cy="190" rx="210" ry="95" transform="rotate(18 310 190)"/><path d="M310 190L90 95M310 190L500 65M310 190L535 245M310 190L120 300M310 190L320 350M310 190L300 48"/></g><g fill="#1b2035" stroke="#f4f0e4" stroke-width="5"><circle cx="310" cy="190" r="58"/><circle cx="90" cy="95" r="30"/><circle cx="500" cy="65" r="30"/><circle cx="535" cy="245" r="30"/><circle cx="120" cy="300" r="30"/><circle cx="320" cy="350" r="30"/><circle cx="300" cy="48" r="30"/></g><g fill="#ef4b9b"><path d="M310 148l8 25 26-7-15 22 19 18-27-2-11 25-9-25-27 2 19-18-15-22 26 7z"/><path d="M90 78l4 12 13 1-10 8 3 12-10-7-10 7 3-12-10-8 13-1z"/></g><g fill="#f4f0e4" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle"><text x="310" y="264">LISTEN CLOSER</text><text x="500" y="70">birds</text><text x="535" y="249">traffic</text><text x="120" y="304">buggy wheels</text><text x="320" y="354">water</text><text x="300" y="52">rain</text><text x="90" y="99">building</text></g></svg><div class="sound-caption"><span>construction rhythms</span><span>birdsong</span><span>traffic signals</span><span>buggy wheels in rain</span><span>running water</span></div></div>
-  </div>
-
-  <div class="atlas-suppression">
-    <div><span class="atlas-label">04 / masking & suppression</span><h3>the room changes<br>the rhythm.</h3><p>Three participants said family members had told them to suppress stims. The other three described supportive families, but still reported camouflaging stims in public.</p></div>
-    <div class="suppression-visual"><div class="suppression-half"><strong>03</strong><span>reported family pressure to suppress</span><div class="mini-people"><i></i><i></i><i></i></div></div><div class="suppression-half"><strong>03</strong><span>supportive at home; still masked in public</span><div class="mini-people cyan"><i></i><i></i><i></i></div></div></div>
-  </div>
-
-  <div class="atlas-models">
-    <div class="models-copy"><span class="atlas-label">05 / usability study</span><h3>two models.<br>six tests each.</h3><p>Participants evaluated a DDSP-based approach and a Fourier-based approach using the System Usability Scale.</p><div class="model-legend"><span><i class="legend-ddsp"></i> DDSP-based</span><span><i class="legend-fourier"></i> Fourier-based</span></div></div>
-    <div class="model-chart"><svg viewBox="0 0 720 330" role="img" aria-label="Paired System Usability Scale scores for six participants. DDSP scores: 60, 60, 95, 65, 85, 47.5. Fourier scores: 47.5, 42.5, 52.5, 55, 65, 37.5."><g stroke="#d6d1c4" stroke-width="1"><path d="M80 35H680M80 95H680M80 155H680M80 215H680M80 275H680"/></g><g fill="#57584d" font-family="Courier New" font-size="12"><text x="40" y="39">100</text><text x="48" y="99">75</text><text x="48" y="159">50</text><text x="48" y="219">25</text><text x="55" y="279">0</text><text x="190" y="315">DDSP</text><text x="540" y="315">FOURIER</text></g><g id="model-lines"></g><g id="model-points"></g></svg><div class="model-medians"><div><strong>62.5</strong><span>ddsp median</span></div><div><strong>50</strong><span>fourier median</span></div></div><p class="atlas-caveat">Both medians fell below the study's cited 68-point average benchmark. These exploratory results do not establish clinical efficacy.</p></div>
-  </div>
-  <footer class="atlas-footer"><span>source: pillai, 2022 / MSc thesis</span><span>n = 6 / exploratory research</span></footer>
 </section>
 
     <section class="intro" aria-label="introduction">
@@ -698,6 +698,23 @@ ddsp.forEach((v,i)=>{
 })();
 </script>
 <script>(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const symbols=['✳','❄','·','✦'];let made=0;function flake(){if(made>38){document.querySelector('.snowflake')?.remove();made--;}const el=document.createElement('span');el.className='snowflake';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.setProperty('--drift',(Math.random()*90-45)+'px');const duration=9+Math.random()*10;el.style.animationDuration=duration+'s';el.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(el);made++;setTimeout(()=>{el.remove();made--;},duration*1000);}for(let i=0;i<14;i++)setTimeout(flake,i*250);setInterval(flake,650);})();</script>
+<script>
+(function(){
+const tabs=[...document.querySelectorAll('.thesis-tab')],detail=document.getElementById('thesis-mini-detail'),step=document.getElementById('thesis-art-step'),wave=document.querySelector('.wave-lines path'),nodes=[...document.querySelectorAll('.wave-nodes circle')];
+if(!tabs.length||!detail)return;
+const states={
+ question:{step:'01 / listen',text:'Could the sounds autistic people find themselves repeating — a rhythm, a bird call, a passing machine — become material for making music, rather than something to suppress?',d:'M25 180 Q42 180 50 180 T75 180 T100 180 T125 180 T150 180 T175 180 T200 180 T225 180 T250 180 T275 180 T300 180 T325 180 T350 180 T375 180 T400 180 T425 180 T450 180 T475 180 T495 180',ys:[180,180,180,180,180]},
+ method:{step:'02 / transform',text:'Six autistic adults took part in in-depth interviews and usability tests. The project explored Google Magenta’s Tone Transfer, then compared two approaches: DDSP and Fourier-based timbre transfer.',d:'M25 180 Q42 60 72 180 T174 180 T276 180 T378 180 T478 180',ys:[100,240,95,250,130]},
+ finding:{step:'03 / keep exploring',text:'Participants found the idea intriguing: a way to turn sounds into musical material. But harsh or unpredictable outputs raised real usability concerns. The conclusion was not “problem solved”; it was “worth iterating further.”',d:'M25 180 Q42 110 72 180 Q110 260 174 180 Q220 80 276 180 Q330 270 378 180 Q430 115 478 180',ys:[120,230,145,235,160]}
+};
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+ tabs.forEach(t=>{const active=t===btn;t.classList.toggle('is-active',active);t.setAttribute('aria-selected',String(active));});
+ const state=states[btn.dataset.panel];detail.textContent=state.text;step.textContent=state.step;
+ if(wave)wave.setAttribute('d',state.d);
+ nodes.forEach((n,i)=>{n.setAttribute('cy',state.ys[i]);n.setAttribute('r',state.ys[i]===180?12:10);});
+}));
+})();
+</script>
 </body>
 </html>
 <style>.blog-cta{background:var(--cream)!important;color:var(--ink)!important}.blog-cta:hover{background:var(--cream)!important;box-shadow:4px 4px 0 var(--line)}</style>
