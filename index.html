@@ -457,21 +457,20 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 @media(prefers-reduced-motion:reduce){.snowflake{display:none!important}.mini-window,.desk-folder{transition:none!important}}
 
 
-/* thesis signal / kinetic word column */
-.thesis-signal{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);gap:clamp(22px,4vw,52px);padding:clamp(25px,4vw,46px);border-top:2px solid var(--line);background:#f3efdf;position:relative;overflow:hidden}
-.signal-meta{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.signal-meta .kicker{margin-bottom:12px}
-.signal-meta h2{margin:0;font:italic 700 clamp(27px,3.4vw,42px)/.98 Georgia,serif;letter-spacing:-.045em}
-.signal-meta p{margin:12px 0 0;max-width:25ch;font:12px/1.55 "Courier New",monospace}
-.signal-counter{display:inline-flex;align-items:baseline;gap:7px;font:11px "Courier New",monospace;text-transform:uppercase;color:var(--archive-green)}
-.signal-counter strong{font:bold 23px Arial,sans-serif;color:var(--ink);letter-spacing:-.06em}
-.signal-field{min-height:190px;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 13px;padding:12px 0}
-.signal-word{display:inline-block;position:relative;padding:4px 2px;color:var(--ink);font:700 clamp(15px,1.7vw,22px)/1.1 Arial,sans-serif;letter-spacing:-.045em;transition:transform .24s cubic-bezier(.2,.8,.2,1),color .2s,text-shadow .2s;will-change:transform;cursor:crosshair}
-.signal-word:nth-child(3n){font-family:Georgia,serif;font-style:italic;font-weight:500}
-.signal-word:nth-child(4n){color:var(--archive-green)}
-.signal-word:hover{color:#c33b83;text-shadow:2px 2px 0 rgba(195,59,131,.12)}
-.signal-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid rgba(40,39,31,.35);font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.06em;color:#666653}
-@media(max-width:700px){.thesis-signal{grid-template-columns:1fr;gap:14px}.signal-meta{display:grid;grid-template-columns:1fr auto;align-items:end}.signal-meta>div:first-child{grid-column:1/-1}.signal-meta p{max-width:34ch}.signal-field{min-height:170px;justify-content:flex-start}.signal-foot{grid-column:1}}
+
+/* thesis word field */
+.thesis-signal{display:block;position:relative;isolation:isolate;overflow:hidden;background:#090909;color:#eeeae1;padding:18px clamp(14px,3vw,42px) 16px;border-block:1px solid #353535;min-height:900px}
+.signal-head,.signal-foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;font:10px/1.4 "Courier New",monospace;letter-spacing:.09em;text-transform:uppercase;color:#aaa69f}
+.signal-head{padding:3px 0 14px;border-bottom:1px solid #353535}
+.signal-head strong{font-size:18px;color:#f4f0e8;letter-spacing:-.04em}
+.signal-field{position:relative;width:100%;height:820px;overflow:hidden}
+.signal-word{position:absolute;display:block;white-space:nowrap;color:#eeeae1;font:500 14px/1.05 "Courier New",monospace;letter-spacing:.025em;opacity:.78;transform-origin:center;user-select:none;will-change:transform;transition:color .18s,opacity .18s}
+.signal-word:nth-child(5n){font-size:17px;opacity:.92}
+.signal-word:nth-child(7n){font-size:11px;opacity:.45}
+.signal-word:nth-child(11n){color:#aaa69f}
+.signal-word:hover{color:#f0f34d;opacity:1;z-index:1}
+.signal-foot{padding-top:12px;border-top:1px solid #353535;color:#85827b}
+@media(max-width:700px){.thesis-signal{min-height:760px;padding-inline:12px}.signal-field{height:680px}.signal-word{font-size:11px}.signal-word:nth-child(5n){font-size:13px}.signal-head,.signal-foot{font-size:8px}.signal-foot span:first-child{max-width:70%}}
 @media(prefers-reduced-motion:reduce){.signal-word{transition:none}}
 
 </style>
@@ -579,37 +578,14 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
     </section>
 
 
-    <section class="thesis-signal" aria-labelledby="signal-title">
-      <div class="signal-meta">
-        <div>
-          <p class="kicker">from the msc thesis / 2022</p>
-          <h2 id="signal-title">a small study<br>in sound.</h2>
-          <p>words gathered from a project on timbre transfer, music and autistic stimming. move through the field.</p>
-        </div>
-        <div class="signal-counter" aria-live="polite"><strong id="signal-count">18</strong><span>words in view</span></div>
-      </div>
-      <div class="signal-field" id="signal-field" aria-label="interactive words from the MSc thesis">
-        <span class="signal-word">stimming</span>
-        <span class="signal-word">timbre</span>
-        <span class="signal-word">transfer</span>
-        <span class="signal-word">auditory</span>
-        <span class="signal-word">sensory</span>
-        <span class="signal-word">repetition</span>
-        <span class="signal-word">self-soothing</span>
-        <span class="signal-word">field recordings</span>
-        <span class="signal-word">neural synthesis</span>
-        <span class="signal-word">waveform</span>
-        <span class="signal-word">accessibility</span>
-        <span class="signal-word">lived experience</span>
-        <span class="signal-word">sound</span>
-        <span class="signal-word">rhythm</span>
-        <span class="signal-word">melody</span>
-        <span class="signal-word">music-making</span>
-        <span class="signal-word">participatory design</span>
-        <span class="signal-word">sensory regulation</span>
-      </div>
-      <div class="signal-foot"><span>exploring timbre transfer as a creative music production tool to aid autistic stimming</span><span>ual / 2022</span></div>
-    </section>
+    <section class="thesis-signal" aria-label="A field of 2,000 words from the MSc thesis">
+  <div class="signal-head">
+    <span>msc thesis / 2022 · a vocabulary in motion</span>
+    <span><strong id="signal-count">2,000</strong> words in the field</span>
+  </div>
+  <div class="signal-field" id="signal-field" aria-label="Two thousand words drawn from the thesis"></div>
+  <div class="signal-foot"><span>exploring timbre transfer as a creative music production tool to aid autistic stimming</span><span>ual / 2022</span></div>
+</section>
 
     <section class="intro" aria-label="introduction">
       <div>
@@ -670,26 +646,44 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
  const field=document.getElementById('signal-field');
  const count=document.getElementById('signal-count');
  if(!field||!count)return;
- const words=[...field.querySelectorAll('.signal-word')];
- function updateCount(){
-   const visible=words.filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;}).length;
-   count.textContent=String(visible).padStart(2,'0');
+ const bank=["accessibility","active","activity","added","adults","agree","aid","along","amongst","analysis","appendix","approach","approaches","around","art","ask","asked","audio","auditory","autism","autistic","background","based","basic","behaviour","behaviours","better","but","called","certain","chat","children","code","cognitive","collected","common","concerns","consent","create","creative","data","ddsp","ddsp-based","decided","deep","design","designed","despite","diagnosis","diagnostic","different","digital","directly","distress","domain","don't","down","either","emotional","emotions","evaluation","even","experience","experiences","explore","features","feel","field","figure","file","findings","first","focus","followed","following","form","found","fourier","fourier-based","funding","further","generated","get","give","given","google","hear","help","hours","how","however","i'm","illustrated","in-depth","individual","individuals","information","input","insights","instead","instrument","instruments","interest","interesting","interface","interview","interviews","introduction","it's","know","language","learning","level","listening","literature","looking","lot","machine","made","magenta","make","makes","making","manage","median","mental","mentioned","minutes","model","models","motivations","motor","music","musical","musician","musicians","natural","need","needs","neural","neurotypical","never","new","nimbus","numbered","often","olivia","only","order","out","output","own","part","participant","participants","particular","patterns","people","personal","piano","play","playing","points","pool","practice","prior","processing","production","project","public","question","questions","quite","really","reasons","relationship","repetitive","research","researcher","response","restricted","results","ruby","said","same","scale","score","scores","second","see","sensory","sheet","signal","similar","since","skills","social","something","sometimes","song","sound","sounds","speech","stage","step","stim","stimming","stims","strong","strongly","structure","studies","study","support","suppressing","survey","synthesis","system","take","task","technique","technology","test","testing","tests","thank","theme","themes","therapy","therefore","thesis","think","thomas","thoughts","three","timbre","time","told","tone","too","tool","tools","transcripts","transfer","tried","types","understand","understanding","usability","user","usually","various","video","violin","want","way","wellbeing","whenever","whether","work"];
+ const total=2000;
+ const nodes=[];
+ let seed=20221213;
+ const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<total;i++){
+   const el=document.createElement('span');
+   el.className='signal-word';
+   el.textContent=bank[(i*73+Math.floor(rand()*bank.length))%bank.length];
+   el.style.left=(rand()*96)+'%';
+   el.style.top=(rand()*96)+'%';
+   el.style.transform='rotate('+((rand()-.5)*34).toFixed(1)+'deg)';
+   field.appendChild(el);
+   nodes.push(el);
  }
+ count.textContent=total.toLocaleString();
+ let frame=0,lastX=0,lastY=0;
  field.addEventListener('pointermove',e=>{
    if(e.pointerType==='touch')return;
-   const bounds=field.getBoundingClientRect();
-   const x=e.clientX-bounds.left,y=e.clientY-bounds.top;
-   words.forEach((word,i)=>{
-     const r=word.getBoundingClientRect(),cx=r.left-bounds.left+r.width/2,cy=r.top-bounds.top+r.height/2;
-     const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy),reach=115;
-     if(d<reach&&d>0){const force=(reach-d)/reach*17;word.style.transform='translate('+((dx/d)*force).toFixed(1)+'px,'+((dy/d)*force).toFixed(1)+'px) rotate('+(((i%2?1:-1)*force*.16).toFixed(1))+'deg)';}
-     else word.style.transform='';
+   lastX=e.clientX;lastY=e.clientY;
+   if(frame)return;
+   frame=requestAnimationFrame(()=>{
+     frame=0;
+     const bounds=field.getBoundingClientRect();
+     const x=lastX-bounds.left,y=lastY-bounds.top;
+     nodes.forEach((el,i)=>{
+       const r=el.getBoundingClientRect();
+       const dx=(r.left-bounds.left+r.width/2)-x;
+       const dy=(r.top-bounds.top+r.height/2)-y;
+       const d=Math.hypot(dx,dy);
+       if(d<95&&d>0){
+         const force=(95-d)/95*13;
+         el.style.translate=(dx/d*force).toFixed(1)+'px '+(dy/d*force).toFixed(1)+'px';
+       }else el.style.translate='0 0';
+     });
    });
  });
- field.addEventListener('pointerleave',()=>words.forEach(w=>w.style.transform=''));
- window.addEventListener('scroll',updateCount,{passive:true});
- window.addEventListener('resize',updateCount);
- updateCount();
+ field.addEventListener('pointerleave',()=>nodes.forEach(el=>el.style.translate='0 0'));
 })();
 </script>
 <script>(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const symbols=['✳','❄','·','✦'];let made=0;function flake(){if(made>38){document.querySelector('.snowflake')?.remove();made--;}const el=document.createElement('span');el.className='snowflake';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.setProperty('--drift',(Math.random()*90-45)+'px');const duration=9+Math.random()*10;el.style.animationDuration=duration+'s';el.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(el);made++;setTimeout(()=>{el.remove();made--;},duration*1000);}for(let i=0;i<14;i++)setTimeout(flake,i*250);setInterval(flake,650);})();</script>
