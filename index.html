@@ -517,7 +517,7 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
       </div>
       <div class="sonic-layout">
         <div class="sonic-instrument">
-          <div class="sonic-screenbar"><span>qīnārā field synthesiser // beta</span><span>● audio ready</span></div>
+          <div class="sonic-screenbar"><span>qīnārā field synthesiser // beta</span><span>● web audio / live synth</span></div>
           <div class="sonic-plant" aria-label="interactive plant instrument">
             <span class="sonic-stem" aria-hidden="true"></span>
             <div class="sonic-leaves">
@@ -532,7 +532,7 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
           <div class="sonic-readout"><span>tap the leaves to compose</span><span id="sonic-count" aria-live="polite">0 notes collected</span></div>
         </div>
         <div class="sonic-side">
-          <div><p class="kicker">a small experiment in bio-music</p><p>each leaf is tuned to a note. tap a few in sequence and grow a little melody; replay it, change it, or let it remain gloriously strange. sound begins only when you interact.</p></div>
+          <div><p class="kicker">a small experiment in bio-music</p><p>each leaf is tuned to a note. tap a few in sequence and grow a little melody; replay it, change it, or let it remain gloriously strange. sound begins only when you interact.</p><p><strong>under the leaves:</strong> a hand-coded synthesiser using the browser’s web audio api; no ai model is running the instrument. the browser generates each tone in real time.</p></div>
           <div class="sonic-sequence" id="sonic-sequence" aria-live="polite">your melody will appear here…</div>
           <div class="sonic-actions"><button class="primary" id="sonic-play" type="button">replay sequence ↗</button><button id="sonic-clear" type="button">clear garden</button></div>
         </div>
@@ -582,42 +582,47 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
   const playButton=root.querySelector('#sonic-play');
   const clearButton=root.querySelector('#sonic-clear');
   const labels=['root','sprout','bloom','tendril','canopy','seed'];
-  const intervals=[0,2,4,7,9,12];
+  const semitones=[0,2,4,7,9,12];
   let sequence=[];
   let audioContext=null;
-  function context(){
+  function getContext(){
     const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return null;
+    if(!Ctx)return Promise.reject(new Error('web audio is not supported in this browser'));
     if(!audioContext)audioContext=new Ctx();
-    if(audioContext.state==='suspended')audioContext.resume();
-    return audioContext;
+    return audioContext.state==='suspended'?audioContext.resume().then(()=>audioContext):Promise.resolve(audioContext);
   }
-  function tone(index){
-    const ctx=context();if(!ctx)return;
+  function tone(ctx,semitone){
     const now=ctx.currentTime;
     const osc=ctx.createOscillator();
     const gain=ctx.createGain();
     const filter=ctx.createBiquadFilter();
-    const frequency=196*Math.pow(2,intervals[index]/12);
+    const frequency=196*Math.pow(2,semitone/12);
     osc.type='sine';osc.frequency.setValueAtTime(frequency,now);
-    filter.type='lowpass';filter.frequency.setValueAtTime(1500,now);
+    filter.type='lowpass';filter.frequency.setValueAtTime(1800,now);
     gain.gain.setValueAtTime(0.0001,now);
     gain.gain.exponentialRampToValueAtTime(0.18,now+0.025);
     gain.gain.exponentialRampToValueAtTime(0.0001,now+0.75);
     osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
     osc.start(now);osc.stop(now+0.8);
   }
+  function playNote(semitone){
+    return getContext().then(ctx=>tone(ctx,semitone)).catch(error=>{
+      sequenceBox.textContent=error.message||'could not start audio; try another browser.';
+    });
+  }
   function update(){
-    sequenceBox.textContent=sequence.length?sequence.map(i=>labels[i]).join('  ·  '):'your melody will appear here…';
+    sequenceBox.textContent=sequence.length?sequence.map(i=>labels[semitones.indexOf(i)]).join('  ·  '):'your melody will appear here…';
     countBox.textContent=sequence.length+' note'+(sequence.length===1?'':'s')+' collected';
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{
-    const i=Number(button.dataset.note);
-    sequence.push(i);button.classList.add('played');tone(i);update();
+    const semitone=Number(button.dataset.note);
+    sequence.push(semitone);button.classList.add('played');playNote(semitone);update();
   }));
   playButton.addEventListener('click',()=>{
     if(!sequence.length){sequenceBox.textContent='plant a few notes first.';return;}
-    sequence.forEach((note,i)=>setTimeout(()=>tone(note),i*420));
+    getContext().then(ctx=>{
+      sequence.forEach((note,i)=>setTimeout(()=>tone(ctx,note),i*420));
+    }).catch(error=>{sequenceBox.textContent=error.message||'could not start audio; try another browser.';});
   });
   clearButton.addEventListener('click',()=>{
     sequence=[];buttons.forEach(button=>button.classList.remove('played'));update();
