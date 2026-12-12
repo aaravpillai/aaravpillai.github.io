@@ -510,36 +510,12 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
     </section>
 
 
-    <section class="sonic-herbarium" id="sonic-herbarium" aria-labelledby="sonic-title">
-      <div class="sonic-head">
-        <div><p class="kicker">interactive specimen / 01</p><h2 id="sonic-title">the sonic herbarium</h2></div>
-        <div class="specimen-no">living system no. 001<br>touch / listen / observe</div>
-      </div>
-      <div class="sonic-layout">
-        <div class="sonic-instrument">
-          <div class="sonic-screenbar"><span>qīnārā field synthesiser // beta</span><span>● web audio / live synth</span></div>
-          <div class="sonic-plant" aria-label="interactive plant instrument">
-            <span class="sonic-stem" aria-hidden="true"></span>
-            <div class="sonic-leaves">
-              <button class="sonic-leaf" type="button" data-note="0" aria-label="play leaf one">01 · root</button>
-              <button class="sonic-leaf" type="button" data-note="2" aria-label="play leaf two">02 · sprout</button>
-              <button class="sonic-leaf" type="button" data-note="4" aria-label="play leaf three">03 · bloom</button>
-              <button class="sonic-leaf" type="button" data-note="7" aria-label="play leaf four">04 · tendril</button>
-              <button class="sonic-leaf" type="button" data-note="9" aria-label="play leaf five">05 · canopy</button>
-              <button class="sonic-leaf" type="button" data-note="12" aria-label="play leaf six">06 · seed</button>
-            </div>
-          </div>
-          <div class="sonic-readout"><span>tap the leaves to compose</span><span id="sonic-count" aria-live="polite">0 notes collected</span></div>
-        </div>
-        <div class="sonic-side">
-          <div><p class="kicker">a small experiment in bio-music</p><p>each leaf is tuned to a note. tap a few in sequence and grow a little melody; replay it, change it, or let it remain gloriously strange. sound begins only when you interact.</p><p><strong>under the leaves:</strong> a hand-coded synthesiser using the browser’s web audio api; no ai model is running the instrument. the browser generates each tone in real time.</p></div>
-          <div class="sonic-sequence" id="sonic-sequence" aria-live="polite">your melody will appear here…</div>
-          <div class="sonic-actions"><button class="primary" id="sonic-play" type="button">replay sequence ↗</button><button id="sonic-clear" type="button">clear garden</button></div>
-        </div>
-      </div>
-      <div class="sonic-credit"><strong>a note on inspiration:</strong> this little experiment is a love letter to björk’s <em>biophilia</em>, a project that brought music, natural phenomena, science and interactive technology into the same imaginative ecosystem. it helped shape how i think about creative research; its symbol is tattooed on me, quite literally. <a href="https://www.moma.org/collection/works/179295" target="_blank" rel="noopener noreferrer">read about biophilia at moma ↗</a>.</div>
+    
+\n    <section class="blog-teaser" aria-labelledby="games-teaser-title">
+      <div><p class="kicker">games / interactive experiments</p><h2 id="games-teaser-title">press play.<br>get curious.</h2><p>small playable experiments at the intersection of sound, nature, code and creative technology. currently growing: a musical garden inspired by björk’s <em>biophilia</em>.</p></div>
+      <a class="blog-cta" href="/games/">enter the games room ↗</a>
     </section>
-\n    <section class="blog-teaser" aria-labelledby="blog-teaser-title">
+    <section class="blog-teaser" aria-labelledby="blog-teaser-title">
       <div><p class="kicker">the blog / an open notebook</p><h2 id="blog-teaser-title">longer thoughts.<br>strange little things.</h2><p>essays, field notes, unfinished arguments, images, moving pictures, and whatever else refuses to fit in a neat category.</p></div>
       <a class="blog-cta" href="/blog/">enter the notebook ↗</a>
     </section>
@@ -572,62 +548,6 @@ a:focus-visible{outline:2px dashed var(--archive-green);outline-offset:4px}
   <span>last revised december 2026</span>
 </footer>
 
-<script>
-(function(){
-  const root=document.getElementById('sonic-herbarium');
-  if(!root)return;
-  const buttons=[...root.querySelectorAll('.sonic-leaf')];
-  const sequenceBox=root.querySelector('#sonic-sequence');
-  const countBox=root.querySelector('#sonic-count');
-  const playButton=root.querySelector('#sonic-play');
-  const clearButton=root.querySelector('#sonic-clear');
-  const labels=['root','sprout','bloom','tendril','canopy','seed'];
-  const semitones=[0,2,4,7,9,12];
-  let sequence=[];
-  let audioContext=null;
-  function getContext(){
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return Promise.reject(new Error('web audio is not supported in this browser'));
-    if(!audioContext)audioContext=new Ctx();
-    return audioContext.state==='suspended'?audioContext.resume().then(()=>audioContext):Promise.resolve(audioContext);
-  }
-  function tone(ctx,semitone){
-    const now=ctx.currentTime;
-    const osc=ctx.createOscillator();
-    const gain=ctx.createGain();
-    const filter=ctx.createBiquadFilter();
-    const frequency=196*Math.pow(2,semitone/12);
-    osc.type='sine';osc.frequency.setValueAtTime(frequency,now);
-    filter.type='lowpass';filter.frequency.setValueAtTime(1800,now);
-    gain.gain.setValueAtTime(0.0001,now);
-    gain.gain.exponentialRampToValueAtTime(0.18,now+0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001,now+0.75);
-    osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-    osc.start(now);osc.stop(now+0.8);
-  }
-  function playNote(semitone){
-    return getContext().then(ctx=>tone(ctx,semitone)).catch(error=>{
-      sequenceBox.textContent=error.message||'could not start audio; try another browser.';
-    });
-  }
-  function update(){
-    sequenceBox.textContent=sequence.length?sequence.map(i=>labels[semitones.indexOf(i)]).join('  ·  '):'your melody will appear here…';
-    countBox.textContent=sequence.length+' note'+(sequence.length===1?'':'s')+' collected';
-  }
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    const semitone=Number(button.dataset.note);
-    sequence.push(semitone);button.classList.add('played');playNote(semitone);update();
-  }));
-  playButton.addEventListener('click',()=>{
-    if(!sequence.length){sequenceBox.textContent='plant a few notes first.';return;}
-    getContext().then(ctx=>{
-      sequence.forEach((note,i)=>setTimeout(()=>tone(ctx,note),i*420));
-    }).catch(error=>{sequenceBox.textContent=error.message||'could not start audio; try another browser.';});
-  });
-  clearButton.addEventListener('click',()=>{
-    sequence=[];buttons.forEach(button=>button.classList.remove('played'));update();
-  });
-})();
-</script>
+
 </body>
 </html>
