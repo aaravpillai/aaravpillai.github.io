@@ -458,20 +458,34 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 
 
 
-/* thesis word field */
-.thesis-signal{display:block;position:relative;isolation:isolate;overflow:hidden;background:#090909;color:#eeeae1;padding:18px clamp(14px,3vw,42px) 16px;border-block:1px solid #353535;min-height:900px}
-.signal-head,.signal-foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;font:10px/1.4 "Courier New",monospace;letter-spacing:.09em;text-transform:uppercase;color:#aaa69f}
-.signal-head{padding:3px 0 14px;border-bottom:1px solid #353535}
-.signal-head strong{font-size:18px;color:#f4f0e8;letter-spacing:-.04em}
-.signal-field{position:relative;width:100%;height:820px;overflow:hidden}
-.signal-word{position:absolute;display:block;white-space:nowrap;color:#eeeae1;font:500 14px/1.05 "Courier New",monospace;letter-spacing:.025em;opacity:.78;transform-origin:center;user-select:none;will-change:transform;transition:color .18s,opacity .18s}
-.signal-word:nth-child(5n){font-size:17px;opacity:.92}
-.signal-word:nth-child(7n){font-size:11px;opacity:.45}
-.signal-word:nth-child(11n){color:#aaa69f}
-.signal-word:hover{color:#f0f34d;opacity:1;z-index:1}
-.signal-foot{padding-top:12px;border-top:1px solid #353535;color:#85827b}
-@media(max-width:700px){.thesis-signal{min-height:760px;padding-inline:12px}.signal-field{height:680px}.signal-word{font-size:11px}.signal-word:nth-child(5n){font-size:13px}.signal-head,.signal-foot{font-size:8px}.signal-foot span:first-child{max-width:70%}}
-@media(prefers-reduced-motion:reduce){.signal-word{transition:none}}
+
+/* editorial thesis data story */
+.thesis-atlas{background:#f3f0e5;color:#171a2d;border-block:2px solid #171a2d;overflow:hidden}
+.atlas-heading{padding:clamp(28px,5vw,62px);display:flex;justify-content:space-between;gap:30px;align-items:end;border-bottom:1px solid #b8b4a7}
+.atlas-kicker,.atlas-label{display:block;font:11px "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase;color:#61734e;margin:0 0 15px}
+.atlas-heading h2{font-size:clamp(42px,7vw,88px);letter-spacing:-.075em;line-height:.88;margin:0;font-weight:900}
+.atlas-deck{font:15px/1.5 "Courier New",monospace;max-width:470px;margin:20px 0 0}
+.atlas-index{font:10px "Courier New",monospace;text-align:right;display:grid;gap:8px;white-space:nowrap}.atlas-index strong{font:700 25px Arial}
+.atlas-cohort,.atlas-duration,.atlas-sounds,.atlas-suppression,.atlas-models{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(25px,5vw,70px);padding:clamp(28px,5vw,62px);border-bottom:1px solid #b8b4a7;align-items:center}
+.atlas-cohort-copy h3,.duration-copy h3,.sounds-copy h3,.atlas-suppression h3,.models-copy h3{font-size:clamp(30px,4vw,48px);letter-spacing:-.065em;line-height:.94;margin:0 0 18px}
+.atlas-cohort-copy p,.duration-copy p,.sounds-copy p,.atlas-suppression p,.models-copy p{font:13px/1.65 "Courier New",monospace;max-width:44ch}
+.cohort-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px}.cohort-stats div{display:grid;gap:4px}.cohort-stats strong{font-size:24px;letter-spacing:-.05em}.cohort-stats span,.graphic-note,.duration-caption{font:10px "Courier New",monospace;text-transform:uppercase;color:#67675c}
+.cohort-graphic svg{width:100%;display:block}.graphic-note{text-align:right}
+.atlas-duration{background:#e7e8d9}.duration-visual{padding:20px 0}.duration-top{display:flex;justify-content:space-between;align-items:end;font:11px "Courier New",monospace;text-transform:uppercase}.duration-top strong{font:800 40px Arial;letter-spacing:-.06em}.duration-top small{font:10px "Courier New",monospace;letter-spacing:0}
+.duration-track{height:34px;margin:35px 0 12px;position:relative;background:repeating-linear-gradient(90deg,#d2d1c2 0,#d2d1c2 1px,transparent 1px,transparent 10%);border-bottom:2px solid #171a2d}
+.duration-range{position:absolute;left:10%;width:80%;height:14px;top:9px;background:#36cbd0;border:1px solid #171a2d}
+.duration-median{position:absolute;left:35%;height:38px;top:-3px;width:3px;background:#ef4b9b;border:1px solid #171a2d}
+.duration-min,.duration-max{position:absolute;top:27px;font:11px "Courier New",monospace}.duration-min{left:10%}.duration-max{right:10%}
+.duration-axis{display:flex;justify-content:space-between;font:10px "Courier New",monospace;color:#666}.duration-caption{margin-top:24px}
+.atlas-caveat{font:10px/1.55 "Courier New",monospace!important;color:#69695e;margin-top:18px}
+.atlas-sounds{background:#f3f0e5}.sound-orbit svg{width:100%;display:block}.sound-caption{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sound-caption span{border:1px solid #a9a694;padding:6px 8px;font:10px "Courier New",monospace}
+.atlas-suppression{background:#171a2d;color:#f3f0e5}.atlas-suppression .atlas-label{color:#d1e56a}.atlas-suppression p{color:#d4d1c7}
+.suppression-visual{display:grid;grid-template-columns:1fr 1fr;gap:20px}.suppression-half{border-top:2px solid #ef4b9b;padding-top:15px;display:grid;gap:9px}.suppression-half:nth-child(2){border-color:#36cbd0}.suppression-half strong{font-size:clamp(45px,6vw,72px);line-height:1;letter-spacing:-.07em}.suppression-half>span{font:11px/1.45 "Courier New",monospace;max-width:24ch;color:#d4d1c7}
+.mini-people{display:flex;gap:8px;margin-top:8px}.mini-people i{display:block;width:24px;height:38px;border-radius:14px 14px 5px 5px;background:#ef4b9b;position:relative}.mini-people i:before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#f3f0e5;top:-17px;left:5px}.mini-people.cyan i{background:#36cbd0}
+.atlas-models{grid-template-columns:.7fr 1.3fr;background:#e7e8d9}.model-legend{display:flex;gap:18px;flex-wrap:wrap;font:10px "Courier New",monospace;margin-top:24px}.model-legend span{display:flex;align-items:center;gap:7px}.model-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-ddsp{background:#ef4b9b}.legend-fourier{background:#249da7}
+.model-chart svg{width:100%;overflow:visible}.model-medians{display:flex;gap:35px;margin-top:6px}.model-medians div{display:grid;gap:3px}.model-medians strong{font-size:28px;letter-spacing:-.05em}.model-medians span{font:10px "Courier New",monospace;text-transform:uppercase;color:#67675c}
+.atlas-footer{display:flex;justify-content:space-between;gap:15px;padding:14px clamp(28px,5vw,62px);font:10px "Courier New",monospace;text-transform:uppercase;color:#68685d}
+@media(max-width:700px){.atlas-heading{align-items:start}.atlas-index{display:none}.atlas-cohort,.atlas-duration,.atlas-sounds,.atlas-suppression,.atlas-models{grid-template-columns:1fr;gap:20px}.cohort-graphic{margin-top:0}.atlas-models{overflow:hidden}.model-chart{min-width:0}.model-chart svg{min-width:460px}.atlas-footer{font-size:8px}.suppression-visual{gap:12px}}
 
 </style>
 </head>
@@ -578,13 +592,38 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
     </section>
 
 
-    <section class="thesis-signal" aria-label="A field of 2,000 words from the MSc thesis">
-  <div class="signal-head">
-    <span>msc thesis / 2022 · a vocabulary in motion</span>
-    <span><strong id="signal-count">2,000</strong> words in the field</span>
+    <section class="thesis-atlas" aria-labelledby="atlas-title">
+  <header class="atlas-heading">
+    <div><p class="atlas-kicker">field study / msc thesis / 2022</p><h2 id="atlas-title">the shape of a stim.</h2><p class="atlas-deck">six autistic adults. sound, movement, music, and the small negotiations of everyday life.</p></div>
+    <div class="atlas-index"><span>research notes</span><strong>01—06</strong></div>
+  </header>
+
+  <div class="atlas-cohort">
+    <div class="atlas-cohort-copy"><span class="atlas-label">01 / the people</span><h3>six voices.<br>not one story.</h3><p>Six autistic adults took part in the study. A deliberately small, exploratory sample; each dot represents one participant.</p><div class="cohort-stats"><div><strong>22–37</strong><span>age range</span></div><div><strong>25</strong><span>median age</span></div><div><strong>3 / 3</strong><span>formal / self-diagnosis</span></div></div></div>
+    <div class="cohort-graphic" role="img" aria-label="Six individual participant marks, arranged as a constellation"><svg viewBox="0 0 520 300" aria-hidden="true"><path d="M52 150 Q150 10 250 150 T468 150 M52 150 Q150 290 250 150 T468 150" fill="none" stroke="#8b9b72" stroke-width="1.5" stroke-dasharray="3 8"/><g fill="#f0ede1" stroke="#1b2035" stroke-width="2"><circle cx="82" cy="145" r="24"/><circle cx="170" cy="77" r="24"/><circle cx="260" cy="150" r="24"/><circle cx="350" cy="77" r="24"/><circle cx="438" cy="145" r="24"/><circle cx="260" cy="246" r="24"/></g><g fill="#ef4b9b"><path d="M82 128l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/><path d="M170 60l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/><path d="M260 133l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/></g><g fill="#36cbd0"><circle cx="350" cy="77" r="9"/><circle cx="438" cy="145" r="9"/><circle cx="260" cy="246" r="9"/></g><g fill="#1b2035" font-family="Courier New" font-size="11" text-anchor="middle"><text x="82" y="190">01</text><text x="170" y="122">02</text><text x="260" y="195">03</text><text x="350" y="122">04</text><text x="438" y="190">05</text><text x="260" y="291">06</text></g></svg><p class="graphic-note">six participants / one exploratory study</p></div>
   </div>
-  <div class="signal-field" id="signal-field" aria-label="Two thousand words drawn from the thesis"></div>
-  <div class="signal-foot"><span>exploring timbre transfer as a creative music production tool to aid autistic stimming</span><span>ual / 2022</span></div>
+
+  <div class="atlas-duration">
+    <div class="duration-copy"><span class="atlas-label">02 / time spent stimming</span><h3>not an occasional thing.</h3><p>Every participant described stimming daily. Reported estimates ranged from one to nine hours; the median was three and a half.</p><p class="atlas-caveat">These are participant estimates, not continuous measurements. Some stimming happened subconsciously or alongside other activities.</p></div>
+    <div class="duration-visual"><div class="duration-top"><span>reported daily duration</span><strong>3.5h <small>median</small></strong></div><div class="duration-track"><span class="duration-range"></span><span class="duration-median"></span><span class="duration-min">1h</span><span class="duration-max">9h</span></div><div class="duration-axis"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 hours</span></div><div class="duration-caption">range reported across six participants</div></div>
+  </div>
+
+  <div class="atlas-sounds">
+    <div class="sounds-copy"><span class="atlas-label">03 / an everyday sound atlas</span><h3>the world, remixed.</h3><p>Participants described finding rhythm and satisfaction in sounds that might otherwise pass unnoticed.</p><p class="atlas-caveat">These are examples discussed in interviews, not a ranked list or frequency count.</p></div>
+    <div class="sound-orbit">
+      <svg viewBox="0 0 620 390" role="img" aria-label="Illustrated sound map connecting everyday sounds mentioned in the interviews"><g fill="none" stroke="#929d75" stroke-width="1.5"><ellipse cx="310" cy="190" rx="265" ry="142" transform="rotate(-12 310 190)"/><ellipse cx="310" cy="190" rx="210" ry="95" transform="rotate(18 310 190)"/><path d="M310 190L90 95M310 190L500 65M310 190L535 245M310 190L120 300M310 190L320 350M310 190L300 48"/></g><g fill="#1b2035" stroke="#f4f0e4" stroke-width="5"><circle cx="310" cy="190" r="58"/><circle cx="90" cy="95" r="30"/><circle cx="500" cy="65" r="30"/><circle cx="535" cy="245" r="30"/><circle cx="120" cy="300" r="30"/><circle cx="320" cy="350" r="30"/><circle cx="300" cy="48" r="30"/></g><g fill="#ef4b9b"><path d="M310 148l8 25 26-7-15 22 19 18-27-2-11 25-9-25-27 2 19-18-15-22 26 7z"/><path d="M90 78l4 12 13 1-10 8 3 12-10-7-10 7 3-12-10-8 13-1z"/></g><g fill="#f4f0e4" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle"><text x="310" y="264">LISTEN CLOSER</text><text x="500" y="70">birds</text><text x="535" y="249">traffic</text><text x="120" y="304">buggy wheels</text><text x="320" y="354">water</text><text x="300" y="52">rain</text><text x="90" y="99">building</text></g></svg><div class="sound-caption"><span>construction rhythms</span><span>birdsong</span><span>traffic signals</span><span>buggy wheels in rain</span><span>running water</span></div></div>
+  </div>
+
+  <div class="atlas-suppression">
+    <div><span class="atlas-label">04 / masking & suppression</span><h3>the room changes<br>the rhythm.</h3><p>Three participants said family members had told them to suppress stims. The other three described supportive families, but still reported camouflaging stims in public.</p></div>
+    <div class="suppression-visual"><div class="suppression-half"><strong>03</strong><span>reported family pressure to suppress</span><div class="mini-people"><i></i><i></i><i></i></div></div><div class="suppression-half"><strong>03</strong><span>supportive at home; still masked in public</span><div class="mini-people cyan"><i></i><i></i><i></i></div></div></div>
+  </div>
+
+  <div class="atlas-models">
+    <div class="models-copy"><span class="atlas-label">05 / usability study</span><h3>two models.<br>six tests each.</h3><p>Participants evaluated a DDSP-based approach and a Fourier-based approach using the System Usability Scale.</p><div class="model-legend"><span><i class="legend-ddsp"></i> DDSP-based</span><span><i class="legend-fourier"></i> Fourier-based</span></div></div>
+    <div class="model-chart"><svg viewBox="0 0 720 330" role="img" aria-label="Paired System Usability Scale scores for six participants. DDSP scores: 60, 60, 95, 65, 85, 47.5. Fourier scores: 47.5, 42.5, 52.5, 55, 65, 37.5."><g stroke="#d6d1c4" stroke-width="1"><path d="M80 35H680M80 95H680M80 155H680M80 215H680M80 275H680"/></g><g fill="#57584d" font-family="Courier New" font-size="12"><text x="40" y="39">100</text><text x="48" y="99">75</text><text x="48" y="159">50</text><text x="48" y="219">25</text><text x="55" y="279">0</text><text x="190" y="315">DDSP</text><text x="540" y="315">FOURIER</text></g><g id="model-lines"></g><g id="model-points"></g></svg><div class="model-medians"><div><strong>62.5</strong><span>ddsp median</span></div><div><strong>50</strong><span>fourier median</span></div></div><p class="atlas-caveat">Both medians fell below the study's cited 68-point average benchmark. These exploratory results do not establish clinical efficacy.</p></div>
+  </div>
+  <footer class="atlas-footer"><span>source: pillai, 2022 / MSc thesis</span><span>n = 6 / exploratory research</span></footer>
 </section>
 
     <section class="intro" aria-label="introduction">
@@ -643,47 +682,19 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 
 <script>
 (function(){
- const field=document.getElementById('signal-field');
- const count=document.getElementById('signal-count');
- if(!field||!count)return;
- const bank=["accessibility","active","activity","added","adults","agree","aid","along","amongst","analysis","appendix","approach","approaches","around","art","ask","asked","audio","auditory","autism","autistic","background","based","basic","behaviour","behaviours","better","but","called","certain","chat","children","code","cognitive","collected","common","concerns","consent","create","creative","data","ddsp","ddsp-based","decided","deep","design","designed","despite","diagnosis","diagnostic","different","digital","directly","distress","domain","don't","down","either","emotional","emotions","evaluation","even","experience","experiences","explore","features","feel","field","figure","file","findings","first","focus","followed","following","form","found","fourier","fourier-based","funding","further","generated","get","give","given","google","hear","help","hours","how","however","i'm","illustrated","in-depth","individual","individuals","information","input","insights","instead","instrument","instruments","interest","interesting","interface","interview","interviews","introduction","it's","know","language","learning","level","listening","literature","looking","lot","machine","made","magenta","make","makes","making","manage","median","mental","mentioned","minutes","model","models","motivations","motor","music","musical","musician","musicians","natural","need","needs","neural","neurotypical","never","new","nimbus","numbered","often","olivia","only","order","out","output","own","part","participant","participants","particular","patterns","people","personal","piano","play","playing","points","pool","practice","prior","processing","production","project","public","question","questions","quite","really","reasons","relationship","repetitive","research","researcher","response","restricted","results","ruby","said","same","scale","score","scores","second","see","sensory","sheet","signal","similar","since","skills","social","something","sometimes","song","sound","sounds","speech","stage","step","stim","stimming","stims","strong","strongly","structure","studies","study","support","suppressing","survey","synthesis","system","take","task","technique","technology","test","testing","tests","thank","theme","themes","therapy","therefore","thesis","think","thomas","thoughts","three","timbre","time","told","tone","too","tool","tools","transcripts","transfer","tried","types","understand","understanding","usability","user","usually","various","video","violin","want","way","wellbeing","whenever","whether","work"];
- const total=2000;
- const nodes=[];
- let seed=20221213;
- const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- for(let i=0;i<total;i++){
-   const el=document.createElement('span');
-   el.className='signal-word';
-   el.textContent=bank[(i*73+Math.floor(rand()*bank.length))%bank.length];
-   el.style.left=(rand()*96)+'%';
-   el.style.top=(rand()*96)+'%';
-   el.style.transform='rotate('+((rand()-.5)*34).toFixed(1)+'deg)';
-   field.appendChild(el);
-   nodes.push(el);
- }
- count.textContent=total.toLocaleString();
- let frame=0,lastX=0,lastY=0;
- field.addEventListener('pointermove',e=>{
-   if(e.pointerType==='touch')return;
-   lastX=e.clientX;lastY=e.clientY;
-   if(frame)return;
-   frame=requestAnimationFrame(()=>{
-     frame=0;
-     const bounds=field.getBoundingClientRect();
-     const x=lastX-bounds.left,y=lastY-bounds.top;
-     nodes.forEach((el,i)=>{
-       const r=el.getBoundingClientRect();
-       const dx=(r.left-bounds.left+r.width/2)-x;
-       const dy=(r.top-bounds.top+r.height/2)-y;
-       const d=Math.hypot(dx,dy);
-       if(d<95&&d>0){
-         const force=(95-d)/95*13;
-         el.style.translate=(dx/d*force).toFixed(1)+'px '+(dy/d*force).toFixed(1)+'px';
-       }else el.style.translate='0 0';
-     });
-   });
+const group=document.getElementById('model-lines'),points=document.getElementById('model-points');
+if(!group||!points)return;
+const ddsp=[60,60,95,65,85,47.5],fourier=[47.5,42.5,52.5,55,65,37.5];
+const y=v=>275-v*2.4, x1=205,x2=555;
+ddsp.forEach((v,i)=>{
+ const w=fourier[i],yy1=y(v),yy2=y(w),col='#171a2d';
+ const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+ line.setAttribute('x1',x1);line.setAttribute('y1',yy1);line.setAttribute('x2',x2);line.setAttribute('y2',yy2);line.setAttribute('stroke',col);line.setAttribute('stroke-width','1.5');line.setAttribute('opacity','.34');group.appendChild(line);
+ [[x1,yy1,v,'#ef4b9b'],[x2,yy2,w,'#249da7']].forEach(([x,yy,val,fill])=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',yy);c.setAttribute('r','7');c.setAttribute('fill',fill);c.setAttribute('stroke','#171a2d');c.setAttribute('stroke-width','1.5');c.setAttribute('tabindex','0');c.setAttribute('aria-label','participant '+(i+1)+': '+val);points.appendChild(c);
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y',yy-12);t.setAttribute('text-anchor','middle');t.setAttribute('font-family','Courier New');t.setAttribute('font-size','11');t.setAttribute('fill','#171a2d');t.textContent=Number.isInteger(val)?val:val.toFixed(1);points.appendChild(t);
  });
- field.addEventListener('pointerleave',()=>nodes.forEach(el=>el.style.translate='0 0'));
+});
 })();
 </script>
 <script>(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const symbols=['✳','❄','·','✦'];let made=0;function flake(){if(made>38){document.querySelector('.snowflake')?.remove();made--;}const el=document.createElement('span');el.className='snowflake';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.setProperty('--drift',(Math.random()*90-45)+'px');const duration=9+Math.random()*10;el.style.animationDuration=duration+'s';el.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(el);made++;setTimeout(()=>{el.remove();made--;},duration*1000);}for(let i=0;i<14;i++)setTimeout(flake,i*250);setInterval(flake,650);})();</script>
