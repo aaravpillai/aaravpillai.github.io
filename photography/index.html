@@ -90,7 +90,48 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 @media(max-width:460px){.window-grid{grid-template-columns:1fr}.mini-window:first-child{grid-column:auto}.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.desktop-windows{padding:25px 16px 30px}}
 @media(prefers-reduced-motion:reduce){.snowflake{display:none!important}.mini-window,.desk-folder{transition:none!important}}
 
-</style></head><body><div class="browser"><div class="browser-bar"><span>aarav pillai / photography</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><nav aria-label="main navigation"><a href="/" >home</a><a href="/research/" >research</a><a href="/writing/" >writing</a><a href="/photography/" aria-current="page">photography</a><a href="/games/" >games</a><a href="/blog/" >blog</a><a href="/contact/" >contact</a></nav><main><div class="page-heading"><span class="number">(03)</span><h1>photography</h1></div>
+
+/* shared navigation + draggable site folders */
+nav[aria-label="main navigation"]{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:clamp(4px,1.2vw,15px)!important;padding:12px clamp(12px,2.2vw,26px)!important;background:#e8eaf2!important;border-bottom:2px solid #151a31!important}
+nav[aria-label="main navigation"] a{display:inline-block!important;padding:7px 10px!important;border:1px solid transparent!important;color:#11172d!important;font:800 10px "Courier New",monospace!important;letter-spacing:.07em!important;text-decoration:none!important;text-transform:lowercase!important;white-space:nowrap!important}
+nav[aria-label="main navigation"] a:hover,nav[aria-label="main navigation"] a[aria-current="page"]{background:#ff4fa3!important;border:1px solid #151a31!important;box-shadow:2px 2px 0 #151a31!important;color:#11172d!important}
+.site-folder-dock{position:fixed;z-index:1000;top:clamp(190px,25vh,285px);display:flex;flex-direction:column;gap:13px;width:100px;pointer-events:none}
+.site-folder-dock.left{left:12px}.site-folder-dock.right{right:12px}
+.site-folder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:9px 6px 8px;background:#f7f4e9;border:1.5px solid #151a31;box-shadow:3px 4px 0 #11172d28;color:#11172d;text-decoration:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;transition:box-shadow .15s,background .15s;transform:translate(0,0)}
+.site-folder:before{content:"";position:absolute;top:-6px;left:8px;width:25px;height:6px;background:#d7f34a;border:1.5px solid #151a31;border-bottom:0}
+.site-folder:nth-child(3n+2):before{background:#ff4fa3}.site-folder:nth-child(3n):before{background:#43d9dc}
+.site-folder:hover{background:#fffdf5;box-shadow:5px 6px 0 #2948e84a}
+.site-folder:active{cursor:grabbing}
+.site-folder .folder-icon{width:29px;height:23px;background:#d7f34a;border:1.5px solid #151a31;clip-path:polygon(0 18%,38% 18%,48% 0,100% 0,100% 100%,0 100%)}
+.site-folder:nth-child(3n+2) .folder-icon{background:#ff4fa3}.site-folder:nth-child(3n) .folder-icon{background:#43d9dc}
+.site-folder .folder-name{font:9px/1.2 "Courier New",monospace;font-weight:bold;text-align:center;letter-spacing:.02em}
+.site-folder.dragging{z-index:1002;box-shadow:8px 10px 0 #11172d38;opacity:.96}
+.site-folder:focus-visible{outline:3px solid #2948e8;outline-offset:3px}
+@media(max-width:1390px){.site-folder-dock{display:none}}
+@media(prefers-reduced-motion:reduce){.site-folder{transition:none}}
+</style></head><body>
+<aside class="site-folder-dock left" aria-label="site folders, left side">
+<a class="site-folder" href="/" aria-label="home folder"><span class="folder-icon"></span><span class="folder-name">home</span></a>
+<a class="site-folder" href="/research/" aria-label="research folder"><span class="folder-icon"></span><span class="folder-name">research</span></a>
+<a class="site-folder" href="/writing/" aria-label="writing folder"><span class="folder-icon"></span><span class="folder-name">writing</span></a>
+<a class="site-folder" href="/photography/" aria-label="photography folder"><span class="folder-icon"></span><span class="folder-name">photography</span></a>
+</aside>
+<aside class="site-folder-dock right" aria-label="site folders, right side">
+<a class="site-folder" href="/games/" aria-label="games folder"><span class="folder-icon"></span><span class="folder-name">games</span></a>
+<a class="site-folder" href="/blog/" aria-label="blog folder"><span class="folder-icon"></span><span class="folder-name">blog</span></a>
+<a class="site-folder" href="/contact/" aria-label="contact folder"><span class="folder-icon"></span><span class="folder-name">contact</span></a>
+</aside>
+<script>
+(()=>{document.querySelectorAll('.site-folder-dock').forEach(dock=>dock.querySelectorAll('.site-folder').forEach(folder=>{
+let sx=0,sy=0,ox=0,oy=0,moved=false,active=false;
+folder.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=true;moved=false;sx=e.clientX;sy=e.clientY;const r=folder.getBoundingClientRect();ox=r.left;oy=r.top;folder.setPointerCapture(e.pointerId);});
+folder.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){folder.classList.add('dragging');folder.style.position='fixed';folder.style.left=Math.max(4,Math.min(innerWidth-folder.offsetWidth-4,ox+dx))+'px';folder.style.top=Math.max(4,Math.min(innerHeight-folder.offsetHeight-4,oy+dy))+'px';folder.style.right='auto';}});
+folder.addEventListener('pointerup',e=>{active=false;folder.classList.remove('dragging');if(moved){e.preventDefault();e.stopPropagation();folder.dataset.moved='true';}});
+folder.addEventListener('click',e=>{if(folder.dataset.moved==='true'){e.preventDefault();folder.dataset.moved='false';}});
+}));
+})();
+</script>
+<div class="browser"><div class="browser-bar"><span>aarav pillai / photography</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><nav aria-label="main navigation"><a href="/" >home</a><a href="/research/" >research</a><a href="/writing/" >writing</a><a href="/photography/" aria-current="page">photography</a><a href="/games/" >games</a><a href="/blog/" >blog</a><a href="/contact/" >contact</a></nav><main><div class="page-heading"><span class="number">(03)</span><h1>photography</h1></div>
 <p class="lede">small studies of light, waiting, and things that did not know they were being remembered.</p>
 <hr class="rule"><section class="photo-gallery" aria-label="photography gallery">
 <img src="./images/photo1.jpg" alt="photograph 1" loading="lazy">
