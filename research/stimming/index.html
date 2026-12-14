@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11172d">
+<meta name="description" content="An interactive visual essay about timbre transfer, autistic stimming and creative sound design.">
+<title>a different kind of rhythm — aarav pillai</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#f1efe5;--white:#fffdf5;--ink:#11172d;--navy:#0d1328;--blue:#2948e8;--pink:#ff4fa3;--cyan:#43d9dc;--lime:#d7f34a;--muted:#69718b;--line:#151a31;--mono:"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;text-transform:lowercase}
+a{color:inherit}.shell{width:min(1060px,calc(100% - 28px));margin:22px auto 36px;border:2px solid var(--line);background:var(--white);box-shadow:9px 10px 0 #11172d20;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:13px 19px;background:var(--blue);color:white;font:11px var(--mono);letter-spacing:.08em;border-bottom:2px solid var(--line)}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--pink)}.dots i:nth-child(2){background:var(--cyan)}.dots i:nth-child(3){background:var(--lime)}
+nav{display:flex;gap:22px;justify-content:flex-end;padding:12px 20px;background:#e8eaf2;border-bottom:2px solid var(--line);font:10px var(--mono);font-weight:bold}nav a{text-decoration:none;padding:5px 7px}nav a:hover{background:var(--pink)}
+main{padding:clamp(22px,5vw,58px)}.eyebrow,.micro{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:8px 0 36px;border-bottom:1px solid #a9afbf}
+h1{font-size:clamp(48px,8vw,92px);line-height:.88;letter-spacing:-.085em;margin:15px 0 18px;max-width:700px}
+h1 em{font-family:Georgia,serif;font-weight:400}
+.deck{max-width:52ch;font:14px/1.7 var(--mono);color:#414a65}
+.hero-art{background:var(--navy);padding:18px;border:2px solid var(--line);box-shadow:6px 6px 0 var(--pink);color:white}
+.hero-art svg{width:100%;height:auto;display:block}.art-caption{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--cyan);font:9px var(--mono);letter-spacing:.08em}
+section{padding:34px 0;border-bottom:1px solid #a9afbf}.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}.index{font:12px var(--mono);color:var(--blue)}h2{font-size:clamp(25px,4vw,40px);line-height:1;letter-spacing:-.06em;margin:0}h3{margin:0 0 8px;font-size:19px}.intro{max-width:70ch;color:#454c61}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tab,.control{border:1.5px solid var(--line);background:var(--white);padding:9px 12px;font:11px var(--mono);font-weight:bold;cursor:pointer}.tab[aria-selected=true],.control.primary{background:var(--lime);box-shadow:3px 3px 0 var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:#f0efe7;border:1.5px solid var(--line);padding:20px}.panel-copy{font:13px/1.7 var(--mono);max-width:58ch}.panel-graphic{background:#e0e5f2;border:1px solid var(--line);padding:12px}.panel-graphic svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{padding:13px;border:1px solid var(--line);background:var(--white)}.stat strong{display:block;font-size:clamp(25px,4vw,38px);letter-spacing:-.07em}.stat span{font:10px var(--mono);color:var(--muted)}
+.sound-lab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.lab-screen{background:var(--navy);color:white;padding:20px;border:2px solid var(--line);box-shadow:6px 6px 0 var(--cyan)}.lab-screen svg{width:100%;height:auto;display:block}.lab-side{display:flex;flex-direction:column;justify-content:center;gap:12px}.range-row{display:flex;justify-content:space-between;gap:12px;font:11px var(--mono)}input[type=range]{width:100%;accent-color:var(--blue)}.readout{min-height:52px;padding:12px;background:#e8eaf2;border:1px dashed var(--blue);font:11px/1.6 var(--mono)}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:12px}.model{padding:18px;border:1.5px solid var(--line);background:#f0efe7}.model:first-child{box-shadow:5px 5px 0 var(--pink)}.model:last-child{box-shadow:5px 5px 0 var(--cyan)}.model .label{font:10px var(--mono);color:var(--blue);letter-spacing:.1em}.model p{font:12px/1.7 var(--mono);color:#454c61}
+.caveat{margin-top:20px;padding:15px 17px;border-left:4px solid var(--pink);background:#f6e9ee;font:12px/1.7 var(--mono)}
+.footer{padding:20px;background:#e8eaf2;display:flex;justify-content:space-between;gap:15px;font:10px var(--mono);color:#4d5671}
+@media(max-width:700px){.hero,.panel,.sound-lab{grid-template-columns:1fr}.hero-art{max-width:520px}.stats{grid-template-columns:1fr 1fr}.models{grid-template-columns:1fr}.panel{padding:14px}.footer{flex-direction:column}nav{justify-content:flex-start;overflow:auto;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><span>aarav pillai / research notebook</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<nav aria-label="main navigation"><a href="/">home</a><a href="/research/" aria-current="page">research</a><a href="/writing/">writing</a><a href="/photography/">photography</a><a href="/games/">games</a></nav>
+<main>
+<div class="hero">
+<div><p class="eyebrow">msc dissertation / creative machine learning / 2022</p><h1>a different<br>kind of <em>rhythm.</em></h1><p class="deck">what happens when the sounds we repeat, return to, and find comfort in become material for making music?</p><p class="micro">timbre transfer · autistic stimming · assistive sound design</p></div>
+<div class="hero-art">
+<svg viewBox="0 0 480 300" role="img" aria-label="An abstract sound wave moving through a field of six listening points and emerging as a new waveform">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#ff4fa3"/><stop offset="1" stop-color="#43d9dc"/></linearGradient></defs>
+<path d="M18 150 C70 25 115 25 160 150 S250 275 300 150 S390 25 462 150" fill="none" stroke="#d7f34a" stroke-dasharray="3 8" opacity=".6"/>
+<path d="M18 150 Q35 150 44 150 T70 150 T96 150 T122 150 T148 150 T174 150 T200 150 T226 150 T252 150 T278 150 T304 150 T330 150 T356 150 T382 150 T408 150 T434 150 T462 150" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+<g fill="#ff4fa3" stroke="#fffdf5" stroke-width="3"><circle cx="70" cy="150" r="8"/><circle cx="150" cy="150" r="8"/><circle cx="230" cy="150" r="8"/><circle cx="310" cy="150" r="8"/><circle cx="390" cy="150" r="8"/></g>
+<g fill="#d7f34a" font-family="Courier New" font-size="10"><text x="18" y="278">EVERYDAY SOUND</text><text x="462" y="294" text-anchor="end">NEW TIMBRE</text><text x="240" y="30" text-anchor="middle">A CREATIVE POSSIBILITY</text></g>
+</svg><div class="art-caption"><span>field recording / input</span><span>sound → form → sound</span></div>
+</div>
+</div>
+<section>
+<div class="section-head"><span class="index">01 /</span><h2>start with the sound.</h2></div>
+<p class="intro">stimming can involve repeating movements or sounds; it may be pleasurable, regulating, expressive, or simply part of how someone experiences the world. this project asked whether timbre transfer could make room for those sounds in creative music-making, rather than treating them as noise to eliminate.</p>
+<div class="stats"><div class="stat"><strong>06</strong><span>autistic adults interviewed</span></div><div class="stat"><strong>05</strong><span>musicians in the study</span></div><div class="stat"><strong>01</strong><span>non-musician participant</span></div></div>
+</section>
+<section>
+<div class="section-head"><span class="index">02 /</span><h2>listen to the field notes.</h2></div>
+<p class="intro">participants described sounds they returned to: not just songs, but the texture and rhythm of ordinary surroundings. select a note to see how it informed the research question.</p>
+<div class="tabs" role="tablist" aria-label="field notes">
+<button class="tab" role="tab" aria-selected="true" data-note="rhythm">rhythm</button><button class="tab" role="tab" aria-selected="false" data-note="environment">environment</button><button class="tab" role="tab" aria-selected="false" data-note="music">music</button><button class="tab" role="tab" aria-selected="false" data-note="friction">friction</button>
+</div>
+<div class="panel"><div><p class="micro" id="note-label">field note / 01</p><h3 id="note-title">a pattern worth keeping</h3><p class="panel-copy" id="note-copy">participants described stimming as calming or pleasurable, particularly in stressful or overstimulating situations. repetition was not a glitch to fix; it could be a source of comfort.</p></div>
+<div class="panel-graphic"><svg viewBox="0 0 420 180" role="img" aria-label="A repeating rhythm represented as a sequence of pulses"><g id="note-bars" fill="#2948e8"><rect x="18" y="85" width="34" height="20"/><rect x="78" y="50" width="34" height="55"/><rect x="138" y="85" width="34" height="20"/><rect x="198" y="50" width="34" height="55"/><rect x="258" y="85" width="34" height="20"/><rect x="318" y="50" width="34" height="55"/><rect x="378" y="85" width="24" height="20"/></g><path d="M10 106H410" stroke="#11172d" stroke-width="1" stroke-dasharray="3 5"/></svg></div></div>
+</section>
+<section>
+<div class="section-head"><span class="index">03 /</span><h2>an instrument, in theory.</h2></div>
+<p class="intro">timbre is the quality that makes two sounds feel different even when they share a pitch. timbre transfer attempts to carry the character of one sound into another. this little sketch is a conceptual illustration, not a live implementation of either research model.</p>
+<div class="sound-lab">
+<div class="lab-screen"><p class="micro" style="color:#d7f34a">interactive sketch / timbre shape</p><svg viewBox="0 0 440 190" role="img" aria-label="Waveform whose shape changes with the texture slider"><path d="M10 95H430" stroke="#ffffff55" stroke-dasharray="3 5"/><path id="live-wave" d="M10 95 Q25 95 35 95 T60 95 T85 95 T110 95 T135 95 T160 95 T185 95 T210 95 T235 95 T260 95 T285 95 T310 95 T335 95 T360 95 T385 95 T410 95 T430 95" fill="none" stroke="#43d9dc" stroke-width="3" stroke-linecap="round"/></svg><p class="micro" style="color:#d7f34a">input: a repeated sound / output: a changed texture</p></div>
+<div class="lab-side"><div class="range-row"><label for="texture">texture / complexity</label><output id="texture-value">35%</output></div><input id="texture" type="range" min="0" max="100" value="35"><div class="readout" id="texture-readout" aria-live="polite">a soft, rounded waveform. a sound can keep its rhythm while its texture changes.</div><p class="micro">move the slider; watch the waveform become more complex.</p></div>
+</div>
+</section>
+<section>
+<div class="section-head"><span class="index">04 /</span><h2>two routes through the experiment.</h2></div>
+<div class="models"><article class="model"><span class="label">MODEL A / DDSP</span><h3>differentiable synthesis</h3><p>the project explored a DDSP approach using a neural waveshaping synthesis method with a differentiable harmonic-plus-noise synthesiser. the notebook interface paired run cells with creative input controls.</p></article><article class="model"><span class="label">MODEL B / FOURIER</span><h3>frequency-domain transfer</h3><p>a second approach let participants choose input and target audio. some found it difficult to recognise the timbre shift; clipping and harsh outputs also affected the experience.</p></article></div>
+</section>
+<section>
+<div class="section-head"><span class="index">05 /</span><h2>the interface is part of the instrument.</h2></div>
+<p class="intro">the promise of a model means little if the interaction gets in the way. participants raised practical barriers that shaped what a more thoughtful tool might need.</p>
+<div class="tabs" role="group" aria-label="accessibility considerations"><button class="tab" data-access="control">creative control</button><button class="tab" data-access="clarity">less overload</button><button class="tab" data-access="access">accessibility</button><button class="tab" data-access="agency">agency &amp; trust</button></div>
+<div class="readout" id="access-readout" aria-live="polite">participants wanted more control over the result, including volume adjustment and the ability to work with synthesiser sounds.</div>
+<div class="caveat"><strong>what this study does not claim:</strong> it does not establish that timbre transfer is a therapy, a treatment, or an effective intervention. it is a small exploratory study of creative possibility and usability; the findings are invitations to design and research more carefully.</div>
+</section>
+<section>
+<div class="section-head"><span class="index">06 /</span><h2>not a conclusion. a prototype for better questions.</h2></div>
+<p class="intro">the next iteration needs broader participation, simpler and more accessible interfaces, stronger creative control, and methods that make room for different ways of listening and making. the point is not to automate someone’s experience; it is to give people more ways to shape it.</p>
+<p class="micro">research: msc data science and ai for the creative industries / university of the arts london</p>
+<p><a href="/assets/pdf/msc-thesis.pdf">read the full dissertation ↗</a> &nbsp;·&nbsp; <a href="/research/">back to research ↗</a></p>
+</section>
+</main>
+<footer class="footer"><span>aarav pillai / research notebook</span><span>sound, agency, and the spaces between</span></footer>
+</div>
+<script>
+(()=>{
+const notes={
+rhythm:{label:'field note / 01',title:'a pattern worth keeping',copy:'participants described stimming as calming or pleasurable, particularly in stressful or overstimulating situations. repetition was not a glitch to fix; it could be a source of comfort.',heights:[20,55,20,55,20,55,20]},
+environment:{label:'field note / 02',title:'the world is already making music',copy:'examples of compelling everyday sounds included construction, traffic signals, birds, buggy wheels and water taps. the environment offered a rich, often overlooked library of textures.',heights:[42,72,30,90,45,65,25]},
+music:{label:'field note / 03',title:'listening as a place to land',copy:'participants described music and listening as emotionally supportive. reported active listening ranged from three to eight hours; the median reported duration was three and a half hours.',heights:[65,38,85,45,70,30,55]},
+friction:{label:'field note / 04',title:'the tool can get in the way',copy:'motor coordination, information overload, cost and limited creative control were among the barriers participants described when using music-making tools.',heights:[25,80,40,62,28,88,35]}
+};
+const bars=[...document.querySelectorAll('#note-bars rect')];
+document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-note]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ const n=notes[b.dataset.note];document.getElementById('note-label').textContent=n.label;document.getElementById('note-title').textContent=n.title;document.getElementById('note-copy').textContent=n.copy;
+ bars.forEach((r,i)=>{r.setAttribute('y',105-n.heights[i]);r.setAttribute('height',n.heights[i]);r.setAttribute('fill',b.dataset.note==='friction'?'#ff4fa3':'#2948e8')});
+}));
+const range=document.getElementById('texture'),wave=document.getElementById('live-wave'),value=document.getElementById('texture-value'),readout=document.getElementById('texture-readout');
+function draw(){const v=Number(range.value),amp=5+v*.48,freq=1+Math.round(v/12),parts=[];for(let x=10;x<=430;x+=5){const y=95+Math.sin((x-10)/420*Math.PI*2*freq)*amp*(.65+.35*Math.sin((x-10)/420*Math.PI*4));parts.push((x===10?'M':'L')+x.toFixed(1)+' '+y.toFixed(1))}wave.setAttribute('d',parts.join(' '));value.textContent=v+'%';readout.textContent=v<25?'a soft, rounded waveform. a sound can keep its rhythm while its texture changes.':v<65?'more movement appears in the signal; the source begins to feel more textured.':'a busy, bright waveform. complexity has increased, but complexity is not automatically better.'}
+range.addEventListener('input',draw);draw();
+const access={
+control:'participants wanted more control over the result, including volume adjustment and the ability to work with synthesiser sounds.',
+clarity:'some found code-heavy notebooks and information-dense interfaces difficult to navigate. a simpler interface could reduce friction without removing creative depth.',
+access:'suggestions included a mobile application, more accessible interaction, and less dependence on navigating code or hosted notebooks.',
+agency:'participants expressed both excitement about creative ai and concern about harm, exploitation and complexity. trust and user agency belong in the design, not in a footnote.'
+};
+document.querySelectorAll('[data-access]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-access]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('access-readout').textContent=access[b.dataset.access]}));
+})();
+</script>
+</body></html>
