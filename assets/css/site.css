@@ -1,0 +1,46 @@
+/* Aarav Pillai site design system, phase 2
+   Primary metaphor: cream paper + retro windows.
+   Folders are a desktop accent, top navigation is canonical. */
+:root{
+  --paper:#f3efe0;
+  --paper-soft:#fffdf5;
+  --ink:#11172d;
+  --navy:#0c1124;
+  --muted:#4d5875;
+  --pink:#ff5c9e;
+  --cyan:#2bb8b4;
+  --lime:#d8f651;
+  --blue:#2b4bff;
+  --line:#151a31;
+  --focus:#2b4bff;
+  --font-body:Georgia,"Times New Roman",serif;
+  --font-ui:"Courier New",Courier,monospace;
+  --font-sans:Arial,Helvetica,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background-color:var(--paper)!important;color:var(--ink)}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px!important}
+.skip-link{position:fixed;left:12px;top:-80px;z-index:10000;padding:10px 14px;background:var(--ink);color:var(--paper-soft);font:700 13px var(--font-ui);text-decoration:none;border:2px solid var(--paper-soft);box-shadow:3px 3px 0 var(--pink)}
+.skip-link:focus{top:12px}
+/* Canonical navigation */
+nav[aria-label="main navigation"]{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:clamp(5px,1.2vw,17px)!important;padding:12px clamp(14px,2vw,24px)!important;min-height:58px!important;background:#e8eaf2!important;border-bottom:2px solid var(--line)!important}
+nav[aria-label="main navigation"] a{display:inline-block!important;padding:8px 10px!important;border:1px solid transparent!important;color:var(--ink)!important;background:transparent!important;text-decoration:none!important;font:800 12px var(--font-ui)!important;letter-spacing:.06em!important;text-transform:lowercase!important;white-space:nowrap!important;box-shadow:none!important}
+nav[aria-label="main navigation"] a:hover,nav[aria-label="main navigation"] a[aria-current="page"]{background:var(--pink)!important;border:1px solid var(--line)!important;box-shadow:2px 2px 0 var(--line)!important;color:var(--ink)!important}
+@media(max-width:650px){nav[aria-label="main navigation"]{justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;padding:9px 10px!important}nav[aria-label="main navigation"] a{font-size:11px!important;padding:8px!important}}
+/* Folder accent rails, desktop only and removed from assistive tech by site.js */
+.mac-folder-dock{position:fixed!important;z-index:1200!important;top:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:13px!important;transform:translateY(-50%)!important;width:76px!important;padding:0!important;margin:0!important;pointer-events:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.mac-folder-dock.left{left:12px!important;right:auto!important}.mac-folder-dock.right{right:12px!important;left:auto!important}
+.mac-folder-link{position:relative!important;left:auto!important;top:auto!important;translate:var(--folder-x,0px) var(--folder-y,0px);width:74px!important;min-height:59px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:2px!important;margin:0!important;color:#202533!important;background:transparent!important;border:0!important;text-decoration:none!important;text-align:center!important;pointer-events:auto!important;touch-action:none!important;user-select:none!important;cursor:grab!important;border-radius:8px!important;transition:background .14s!important}
+.mac-folder-icon{display:block!important;width:43px!important;height:33px!important;filter:drop-shadow(0 2px 2px rgba(25,50,85,.14))!important;transition:transform .14s!important}
+.mac-folder-link:hover{background:rgba(80,145,220,.08)!important}.mac-folder-link:hover .mac-folder-icon{transform:translateY(-2px)}
+.mac-folder-link:active{cursor:grabbing!important}
+.mac-folder-label{font:500 11px/1.15 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;color:#202533!important;text-shadow:0 1px 2px rgba(255,255,255,.85)!important;max-width:74px!important;overflow-wrap:anywhere!important}
+.mac-folder-link[aria-current="page"] .mac-folder-label{font-weight:700!important}
+@media(max-width:1390px){.mac-folder-dock{display:none!important}}
+/* Readable type floor for labels and captions */
+.caption,.meta,.tag,.dock-caption,.folder-name{font-size:max(11px,1em)}
+small{font-size:max(12px,.82em)}
+/* Seasonal snowfall only in December, never with reduced motion */
+html:not(.is-december) .snowflake{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none!important}.mac-folder-link,.mac-folder-icon{transition:none!important}}
