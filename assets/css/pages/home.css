@@ -175,7 +175,7 @@ h1 .surname { width: fit-content; margin-top: 13px; padding: 0; color: var(--ink
   transform: rotate(-23deg);
   z-index: 2;
 }
-.goddess {
+.god {
   position: relative;
   z-index: 3;
   width: min(100%, 500px);
@@ -264,7 +264,7 @@ nav a { font-size: 10px; }
 .hero-copy { padding: 46px 28px 20px; }
 h1 { font-size: clamp(76px, 17vw, 130px); }
 .hero-art { min-height: 420px; margin-top: -8px; }
-.goddess { width: min(100%, 480px); }
+.god { width: min(100%, 480px); }
 .intro { grid-template-columns: 1fr; }
 .intro > div + div { border-left: 0; border-top: 2px solid var(--line); }
 footer { width: calc(100% - 28px); }
