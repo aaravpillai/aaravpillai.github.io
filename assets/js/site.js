@@ -77,3 +77,17 @@
   for (var i = 0; i < 14; i++) setTimeout(flake, i * 250);
   setInterval(flake, 650);
 })();
+
+(function () {
+  var nodes = document.querySelectorAll('.god-node');
+  var fact = document.querySelector('.god-fact');
+  if (!nodes.length || !fact) return;
+  var found = 0;
+  nodes.forEach(function (node) {
+    node.addEventListener('click', function () {
+      if (!node.classList.contains('found')) { node.classList.add('found'); found++; }
+      node.setAttribute('aria-pressed', 'true');
+      fact.textContent = node.getAttribute('data-fact') + ' · ' + found + '/' + nodes.length + ' found' + (found === nodes.length ? ' · cabinet complete ✳' : '');
+    });
+  });
+})();
