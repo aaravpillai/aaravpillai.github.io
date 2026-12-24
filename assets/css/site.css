@@ -46,3 +46,11 @@ small{font-size:max(12px,.82em)}
 @keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.15}}
 html:not(.is-december) .snowflake{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none!important}.mac-folder-link,.mac-folder-icon{transition:none!important}}
+
+/* Herbarium contrast, canonical override */
+.sonic-herbarium .sonic-side p{color:#f7f2e5!important}
+.sonic-herbarium .sonic-side .kicker{color:#d8f651!important}
+.sonic-herbarium .sonic-head .kicker,.sonic-herbarium .sonic-head .specimen-no,.sonic-herbarium .sonic-screenbar{color:#cfe8ff!important}
+.sonic-herbarium .sonic-credit{color:#e8e2d2!important}
+.sonic-herbarium .sonic-credit a{color:#8fe8e3!important}
+.sonic-herbarium .sonic-credit strong{color:#ffffff!important}
