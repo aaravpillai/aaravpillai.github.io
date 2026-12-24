@@ -49,3 +49,6 @@ html:not(.is-december) .snowflake{display:none!important}
 
 
 .mac-folder-label{white-space:nowrap}
+
+/* No italics anywhere, per Aarav */
+*,*::before,*::after{font-style:normal!important}
