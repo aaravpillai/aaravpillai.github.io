@@ -42,5 +42,7 @@ nav[aria-label="main navigation"] a:hover,nav[aria-label="main navigation"] a[ar
 .caption,.meta,.tag,.dock-caption,.folder-name{font-size:max(11px,1em)}
 small{font-size:max(12px,.82em)}
 /* Seasonal snowfall only in December, never with reduced motion */
+.snowflake{position:fixed;top:-20px;z-index:9999;pointer-events:none;color:#fff;font:12px Arial,sans-serif;text-shadow:0 0 5px #7bd8ff,0 0 10px #fff;animation:snowfall linear forwards;opacity:.85}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.15}}
 html:not(.is-december) .snowflake{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none!important}.mac-folder-link,.mac-folder-icon{transition:none!important}}
