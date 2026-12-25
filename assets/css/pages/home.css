@@ -550,7 +550,7 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 .career-year{font:11px "Courier New",monospace;font-weight:700}
 .career-track{position:relative;height:14px;background:rgba(12,17,36,.07)}
 .career-bar{position:absolute;top:0;height:14px;border:1.5px solid var(--line)}
-.lane-research{background:#ff5c9e}.lane-tech{background:#4fe3e0}.lane-media{background:#d8f651}.lane-finance{background:#ffb03a}
+.lane-research{background:#ff5c9e}.lane-tech{background:#4fe3e0}.lane-media{background:#d8f651}.lane-finance{background:#ff5c9e}
 .career-label{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .career-label strong{font-size:15px}
 .career-label span{font:12px/1.4 "Courier New",monospace;opacity:.8}
