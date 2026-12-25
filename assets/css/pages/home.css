@@ -541,3 +541,19 @@ footer{font-family:"Courier New",monospace!important;color:#3e4868!important}
 .god-node.found{background:rgba(216,246,81,.35);border-color:#365f3b}
 .god-fact{position:relative;z-index:6;transform:rotate(-2deg);width:max-content;max-width:94%;margin:10px auto 0;padding:8px 11px;background:#f5f2e8;border:1.5px solid var(--line);box-shadow:4px 4px 0 rgba(23,24,36,.18);font:13px/1.45 "Courier New",monospace;text-align:center}
 @media (prefers-reduced-motion: no-preference){.god-node{transition:background .18s,border-color .18s}}
+
+.career{padding:34px clamp(24px,4vw,56px);border-top:2px solid var(--line);background:var(--paper)}
+.career h2{margin:0;font-size:clamp(34px,5vw,58px);line-height:.9;letter-spacing:-.07em}
+.career-intro{max-width:58ch;margin:12px 0 22px;font:13px/1.5 "Courier New",monospace}
+.career-axis{display:flex;justify-content:space-between;margin:0 0 8px 76px;font:10px "Courier New",monospace;opacity:.65}
+.career-row{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px dashed rgba(12,17,36,.25)}
+.career-year{font:11px "Courier New",monospace;font-weight:700}
+.career-track{position:relative;height:14px;background:rgba(12,17,36,.07)}
+.career-bar{position:absolute;top:0;height:14px;border:1.5px solid var(--line)}
+.lane-research{background:#ff5c9e}.lane-tech{background:#4fe3e0}.lane-media{background:#d8f651}.lane-finance{background:#ffb03a}
+.career-label{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.career-label strong{font-size:15px}
+.career-label span{font:12px/1.4 "Courier New",monospace;opacity:.8}
+.career-legend{font:11px "Courier New",monospace;margin:16px 0}
+.career-legend .dot{display:inline-block;width:10px;height:10px;border:1.5px solid var(--line);margin:0 4px 0 12px}
+.career-legend .dot:first-child{margin-left:0}
